@@ -127,7 +127,7 @@ flowchart TB
 POST https://your-frappe-site.com/api/method/frappe_assistant_core.api.fac_endpoint.handle_mcp
 ```
 
-**Protocol:** MCP 2025-06-18 (JSON-RPC 2.0)
+**Protocol:** MCP 2024-11-05 to 2025-11-25 (handshake) and 2026-07-28 (stateless), JSON-RPC 2.0
 **Authentication:** OAuth 2.0 Bearer tokens
 **Content-Type:** application/json
 
@@ -144,7 +144,7 @@ This endpoint provides:
 - Dynamic client registration endpoint (if enabled)
 - **MCP-specific metadata:**
   - `mcp_endpoint`: The MCP handler URL
-  - `mcp_protocol_version`: Supported MCP version
+  - `mcp_protocol_version`: The newest handshake version (each client still negotiates its own)
   - `mcp_transport`: Transport type (StreamableHTTP)
 
 ## Authentication Flow
@@ -176,7 +176,7 @@ Host: your-frappe-site.com
   "id_token_signing_alg_values_supported": ["RS256"],
   "token_endpoint_auth_methods_supported": ["none", "client_secret_basic", "client_secret_post"],
   "mcp_endpoint": "https://your-frappe-site.com/api/method/frappe_assistant_core.api.fac_endpoint.handle_mcp",
-  "mcp_protocol_version": "2025-06-18",
+  "mcp_protocol_version": "2025-11-25",
   "mcp_transport": "StreamableHTTP"
 }
 ```
@@ -330,7 +330,7 @@ All MCP requests follow JSON-RPC 2.0 specification:
   "jsonrpc": "2.0",
   "method": "initialize",
   "params": {
-    "protocolVersion": "2025-06-18",
+    "protocolVersion": "2025-11-25",
     "capabilities": {}
   },
   "id": 1
@@ -342,18 +342,20 @@ All MCP requests follow JSON-RPC 2.0 specification:
 {
   "jsonrpc": "2.0",
   "result": {
-    "protocolVersion": "2025-06-18",
+    "protocolVersion": "2025-11-25",
     "capabilities": {
       "tools": {}
     },
     "serverInfo": {
       "name": "frappe-assistant-core",
-      "version": "2.0.0"
+      "version": "3.4.2"
     }
   },
   "id": 1
 }
 ```
+
+FAC answers with the `protocolVersion` the client asked for when it serves that version, and with 2025-11-25 otherwise. `serverInfo.version` is the installed FAC version.
 
 ### Tools List Request
 
@@ -527,7 +529,7 @@ json.dumps(result)  # ❌ TypeError: Object of type datetime is not JSON seriali
 json.dumps(result, default=str)  # ✅ Works perfectly
 ```
 
-This simple but critical fix is implemented in [mcp/server.py:443](../frappe_assistant_core/mcp/server.py#L443):
+This simple but critical fix is implemented in [mcp/server.py:443](../frappe_assistant_core/mcp/server.py#L436):
 
 ```python
 # CRITICAL FIX: Use json.dumps with default=str
@@ -557,7 +559,7 @@ characters, roughly 3,789 to 2,590 tokens.
 {"success": True, "result": <tool output>, "execution_time": 0.0123}
 ```
 
-That wrapper is FAC's, not MCP's, so [mcp/server.py:416](../frappe_assistant_core/mcp/server.py#L416)
+That wrapper is FAC's, not MCP's, so [mcp/server.py:416](../frappe_assistant_core/mcp/server.py#L409)
 unwraps it and returns the tool's own output. The wrapper's `execution_time` and
 its `result` nesting are gone from the response; the server-side audit record
 keeps them. Note that most FAC tools set a `success` field of their own inside
@@ -565,7 +567,7 @@ that output, so a `success` key in the response text is the tool's, not the
 envelope's.
 
 `isError` reports what the envelope said
-([mcp/server.py:471](../frappe_assistant_core/mcp/server.py#L471)). A tool that
+([mcp/server.py:471](../frappe_assistant_core/mcp/server.py#L464)). A tool that
 returns `success: false` without raising — a permission denial, a validation
 failure — is now reported to the client as an error. Previously every call that
 did not raise was reported as a success, so a client had to parse the text to
@@ -759,4 +761,4 @@ While MCP doesn't support batch requests, you can optimize by:
 ---
 
 **Applies to:** Frappe Assistant Core v2.2.0+
-**Protocol:** MCP 2025-06-18 with StreamableHTTP transport
+**Protocol:** MCP 2024-11-05 to 2025-11-25 and 2026-07-28 with StreamableHTTP transport

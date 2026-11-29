@@ -46,6 +46,8 @@ That's it! Your MCP clients can now auto-register.
 
 **Security Note:** Public clients (browser-based) can't keep secrets secure, so we restrict them by origin.
 
+The same list decides which browser origins may call the MCP endpoint itself: a request whose `Origin` is not the site and not on this list (or on `oauth_cors_allowed_origins` in `site_config.json`, which takes precedence) gets HTTP 403. Clients that are not browsers, such as Claude Desktop, send no `Origin` and are not affected.
+
 **How to configure:**
 
 **Option A: Allow Specific Origins (Recommended)**
@@ -456,7 +458,7 @@ Host: your-frappe-site.com
   "code_challenge_methods_supported": ["S256"],
   "token_endpoint_auth_methods_supported": ["none", "client_secret_basic", "client_secret_post"],
   "mcp_endpoint": "https://your-frappe-site.com/api/method/frappe_assistant_core.api.fac_endpoint.handle_mcp",
-  "mcp_protocol_version": "2025-06-18",
+  "mcp_protocol_version": "2025-11-25",
   "mcp_transport": "StreamableHTTP"
 }
 ```

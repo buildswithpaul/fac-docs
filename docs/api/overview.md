@@ -22,8 +22,12 @@ The endpoint serves two eras of MCP side by side, so clients on either one work 
 
 | Era | Versions | How a client starts |
 |---|---|---|
-| Handshake | 2024-11-05, 2025-03-26, 2025-06-18 | `initialize` first, then requests |
+| Handshake | 2024-11-05, 2025-03-26, 2025-06-18, 2025-11-25 | `initialize` first, then requests |
 | Stateless | 2026-07-28 | Any request; `server/discover` lists what the server supports |
+
+`initialize` answers with the version the client asked for when it is one of the handshake versions above, and with 2025-11-25 when it is not; the client then decides whether it can carry on. `serverInfo.version` is the installed FAC version, and `tools/list` returns the tools sorted by name, so the listing is the same on every call.
+
+A request from a web browser carries an `Origin` header. The endpoint answers HTTP 403 when that origin is neither the site's own URL nor one an administrator allowed, through `oauth_cors_allowed_origins` in `site_config.json` or **Allowed Public Client Origins** in Assistant Core Settings (`*` allows any). This stops a page on another site from reaching the endpoint through a visitor's browser. Desktop and server-side clients, such as Claude Desktop, claude.ai and ChatGPT, send no `Origin` and are not affected.
 
 A stateless request carries `MCP-Protocol-Version` and `Mcp-Method` headers (plus `Mcp-Name` for `tools/call`, `prompts/get` and `resources/read`) and the protocol version and client capabilities in `params._meta`. A request that names a version the server does not speak gets HTTP 400 with error code `-32022` and the list of supported versions. Stateless-era results carry `resultType`, and list results carry `ttlMs` with `cacheScope: "private"`, because the tool list depends on who is asking. `ping` and `logging/setLevel` do not exist in that era and answer HTTP 404.
 
