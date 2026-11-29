@@ -67,6 +67,8 @@ automation. Conversations are mirrored into your own Frappe database; the assist
 authenticates as a real Frappe user, so it only touches data that user can already
 see, and every action stays inside your existing permissions and audit trail.
 
+The Connections page in FAC Chat's settings lists the tools, skills, prompts and files each connected service offers, and lets you pick a service from a catalog. The catalog, skills and attaching files from a connected service need FAC Cloud.
+
 ## Writes pause for approval — a FAC Chat-only gate
 
 Over the plain MCP server, a write runs the instant the model calls it, inside the

@@ -22,6 +22,8 @@ file name — the extension, the declared MIME type, and (for binary formats) th
 actual leading bytes all have to agree, so renaming a `.exe` to `.pdf` does not get it
 through. Filenames are sanitised on the way in.
 
+With FAC Cloud you can also attach a file from a service you have connected: choose **+**, then **From** the service. Text files up to 200 KB and PNG, JPEG, GIF or WebP images up to 5 MB can be attached this way, and they then behave like any other attachment.
+
 ## Uploads happen when you pick the file
 
 Both the SPA and the Desk widget (which uses the same composer components) upload a file **the moment you select it**, not when you
