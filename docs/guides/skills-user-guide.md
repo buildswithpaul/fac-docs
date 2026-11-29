@@ -165,6 +165,10 @@ Additional rules:
 - **System Manager** always sees all skills regardless of visibility.
 - **System skills** (installed via an app's `assistant_skills` hook) are visible to every user when Published, regardless of their visibility field.
 - A skill's **owner** always sees their own skill even when it's Draft.
+- **FACO-only skills** reach FAC Cloud alone over MCP. Claude Desktop and other clients don't
+  see the skills of the faco plugin's tools, or the system skills about FAC Chat's rich
+  blocks, FAC Pages, CRM follow-up, Frappe app pages and FAC Bot in Raven, because they can't
+  use them. They are still listed in FAC Admin.
 
 The enforcement lives in two places: row-level at the DocType layer ([`utils/permissions.py:135-180`](../../frappe_assistant_core/utils/permissions.py)) and in-memory when serving MCP `resources/list` ([`api/handlers/resources.py:46-92`](../../frappe_assistant_core/api/handlers/resources.py)).
 

@@ -487,6 +487,14 @@ recognise as FAC Cloud. Recognition comes from the OAuth client the request's be
 token belongs to (`utils/mcp_caller.py`), never from anything the client asserts about
 itself. A plugin opts in by overriding `BasePlugin.is_fac_cloud_only()`.
 
+**Their skills follow them.** The same check keeps FACO-only skills out of `resources/list`,
+`resources/read`, `skills/list` and `skills/get` for other callers, where a hidden skill
+answers exactly like one that does not exist (`mcp/skill_audience.py`). A skill is
+FACO-only when it documents a tool a FAC Cloud-only plugin declares, enabled or not, or
+when its `system_skills.json` entry carries `"fac_cloud_only": true`: the rich chat
+fences, FAC Pages, CRM follow-up, Frappe app pages and FAC Bot in Raven. FAC's own
+screens read skills over a session cookie, not this endpoint, and still list every one.
+
 `send_email` carried no such dependency and lives in the **core** plugin, where every
 MCP client can still reach it.
 
