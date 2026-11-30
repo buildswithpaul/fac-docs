@@ -39,7 +39,7 @@ The MCP endpoint reads and propagates the `Mcp-Session-Id` (or `MCP-Session-Id`)
 
 ## MCP methods
 
-The endpoint serves the MCP handshake versions 2024-11-05 to 2025-11-25 and the stateless 2026-07-28 version (see [Supported protocol versions](./overview#supported-protocol-versions)). The methods you'll use:
+The endpoint implements the MCP 2025-06-18 protocol. The methods you'll use:
 
 ### `initialize`
 
@@ -50,14 +50,14 @@ Negotiates protocol version and reports server capabilities.
   "jsonrpc": "2.0",
   "method": "initialize",
   "params": {
-    "protocolVersion": "2025-11-25",
+    "protocolVersion": "2025-06-18",
     "clientInfo": { "name": "my-client", "version": "1.0.0" }
   },
   "id": 1
 }
 ```
 
-Returns `serverInfo` (its `version` is the installed FAC version), the supported `capabilities`, and the negotiated `protocolVersion`: the one the client asked for when FAC serves it, otherwise 2025-11-25.
+Returns server `serverInfo`, supported `capabilities`, and the negotiated `protocolVersion`.
 
 ### `tools/list`
 
