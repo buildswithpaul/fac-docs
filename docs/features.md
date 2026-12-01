@@ -111,7 +111,7 @@ Every feature in one place, with a line on what it is and a link to the guide. F
 | Users and seats | Invite people, set roles and a credit limit for each | Settings → Users |
 | Your data | Download your data, archive every chat, or delete everything | [See and manage what FACO remembers](/guide-me/memory) |
 | Workspace privacy | How long conversations are kept, and whether memory starts on or off | Settings → Workspace |
-| Connections | Connect other tool servers alongside your site | Settings → Connections |
+| Connections | Connect other tool servers alongside your site | The **Connections** icon on the left rail |
 | Local and private sites | Use FAC Chat on a site the internet cannot reach | [Local & private sites](/fac-chat/local-sites) |
 | Support | Raise a ticket, follow it and reply, inside FAC Chat | [Get help and track your tickets](/guide-me/get-support) |
 

@@ -67,7 +67,7 @@ automation. Conversations are mirrored into your own Frappe database; the assist
 authenticates as a real Frappe user, so it only touches data that user can already
 see, and every action stays inside your existing permissions and audit trail.
 
-The Connections page in FAC Chat's settings lists the tools, skills, prompts and files each connected service offers, and lets you pick a service from a catalog. The catalog, skills and attaching files from a connected service need FAC Cloud.
+The Connections page, opened from the Connections icon on FAC Chat's left rail, lists the tools, skills, prompts and files each connected service offers, and lets you pick a service from a catalog. The catalog, skills and attaching files from a connected service need FAC Cloud.
 
 ## Writes pause for approval — a FAC Chat-only gate
 
