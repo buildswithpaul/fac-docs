@@ -94,6 +94,17 @@ waiting for you carries a quiet **Waiting for you** mark, **Approve** reads **Ap
 it is sent, and once you decide, the card folds to one line saying what you approved or
 rejected. ([`approvalHeadline`](../../../apps/frappe_assistant_core/frappe_assistant_core/chat/frontend/src/components/chat/interactions/approvalHeadline.js#L61), [`displayValue`](../../../apps/frappe_assistant_core/frappe_assistant_core/chat/frontend/src/components/chat/interactions/helpers.js#L254))
 
+Every card has the same frame: a chip with this site's name, a pill that says how much is at stake ("Changes 2 fields", "Can't be undone", "Sends to 1 person"), the title, one line on what will happen, and two buttons that name the action ([frameFor](../../../apps/frappe_assistant_core/frappe_assistant_core/chat/frontend/src/components/chat/interactions/approvalFrame.js#L255)). What sits between the title and the buttons depends on the call:
+
+- **An email or a reply** shows the message itself: recipients, subject and body, and the account it is sent from. Every recipient is shown with its address. The buttons are **Send email** (**Send reply** on a Helpdesk ticket) and **Don't send**.
+- **A delete** shows the record, struck through, with the line "Can't be undone". The buttons are **Delete invoice** (named after the kind of record, or plain **Delete**) and **Keep it**.
+- **A change to one record** shows each field as it is now and what it becomes. The buttons are **Save changes** and **Not now**.
+- **Anything else** shows a field list: readable labels, fields with a value before empty ones, and only the first few until you press **Show all fields**. The buttons are **Approve** and **Not now**.
+
+Every preview has **Show all fields** under it, which opens the full field list of the call, and **Change it in chat**, which puts the cursor in the message box so you can say what to change instead. HTML in a value is shown as formatting and never run: no images, forms or scripts, and a link opens in a new tab.
+
+A delete or a change shows the record as it is now. FAC reads it with your own permissions ([record_preview](../../../apps/frappe_assistant_core/frappe_assistant_core/chat/api/record_preview.py#L76)): you need read permission on the DocType and on that document, fields above your permission level are left out, and a field marked as masked shows its mask. If you cannot read the record, or the read fails, the card still appears and shows only what the call itself names; you can still approve or decline it.
+
 When the write changes how the site behaves (a Server Script, Client Script, Custom
 Field, Property Setter, Workflow, Report, Print Format, Notification, FAC Page, and similar), the
 card is built for someone who has to approve it without reading code:

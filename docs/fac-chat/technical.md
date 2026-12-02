@@ -62,7 +62,7 @@ conversation to FAC Chat (`/copilot`) on the same session.
 
 Browser tools (navigate, page context, form data, screenshot, diagnostics) work even
 while the panel is closed. The sensitive ones — screenshot, form data and diagnostics —
-ask for confirmation first, with **Reject / Approve / Always allow**. The panel opens to
+ask for confirmation first, with **Reject / Approve / Always allow**. This is the widget's own confirmation for browser tools, not the approval card FAC Chat shows for writes (see [Writes pause for approval](./index.md#writes-pause-for-approval-—-a-fac-chat-only-gate)). The panel opens to
 ask; anything other than Approve or Always allow is treated as Reject. The
 administrator's **Enable DOM Content Extraction** switch is honoured, and extraction
 stays off if the setting can't be read. Any approval request opens the panel and flashes
