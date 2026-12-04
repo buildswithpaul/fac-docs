@@ -557,6 +557,19 @@ These apply on touch screens (`pointer: coarse`); desktop is unchanged.
 - **Icon badge.** While the open conversation waits on an approval, the Badging API
   puts a dot on the installed app's icon, and clears it once nothing waits. It is a dot,
   not a count, because the page only knows the open conversation.
+- **Push notifications.** Web Push with VAPID, sent by the site itself through
+  `pywebpush` (`chat/push_alerts.py`, endpoints in `chat/api/push.py`). The relay's
+  socket emit calls `push_alerts.on_relay_event`, which queues one deduplicated `short`
+  job when a turn stops for an approval (`stream_complete` with `interrupted`) or fails
+  (`stream_error`). The job sends nothing to a user who is disabled or has no seat. Each
+  device is a **FAC Push Subscription** row; the endpoint must be on a known push
+  service (FCM, Mozilla, Apple, WNS), since the server POSTs to it, and a user keeps at
+  most 10 devices. A 404 or 410 from the push service deletes the row. Nothing is sent
+  while any of the user's screens is on view: an open, visible FAC Chat reports every
+  60 seconds to a Redis hash that forgets it after 90. The payload holds the chat title,
+  not message content. The VAPID key pair is made on first use and the private key is
+  stored encrypted on FAC Chat Settings. Sites need the `pywebpush` dependency
+  (`bench setup requirements`).
 
 ## What lives on the backend (not here)
 

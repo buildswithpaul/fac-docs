@@ -33,3 +33,13 @@ The installed app works like the other apps on your phone:
 - **Share into FAC Chat (Android).** In another app, tap **Share** and choose **FAC Chat**. A new chat opens showing what you shared. Tap **Add to message** to put the text in the message box and attach any PDF, image or spreadsheet, or **Discard** to drop it. Nothing is sent until you add what you want done and tap send. iPhones do not offer installed web apps in the share sheet.
 - **Shortcuts.** Long-press the FAC Chat icon for **New chat** and **Pages**.
 - **A dot on the icon** shows while FACO is waiting for you to approve something.
+
+## Notifications
+
+FAC Chat can tell you when **FACO needs your approval** or **a reply could not finish**, while FAC Chat is not on your screen. The notification shows the chat's title only, never what FACO wrote. Tap it to open that chat.
+
+To turn them on, open **Settings › Notifications** and switch on **Notify me on this device**, then allow notifications when your browser or phone asks. Do this on each phone or computer you use.
+
+- **iPhone and iPad:** add FAC Chat to your Home Screen first, open it from there, then turn notifications on. Safari only offers notifications to installed apps.
+- **Signing out** of FAC Chat stops notifications on that device.
+- If the page says notifications are blocked, allow them for this site in your browser or phone settings and try again.
