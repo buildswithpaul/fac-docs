@@ -507,7 +507,8 @@ The full-screen chat at `/copilot` can be installed as its own app, with an icon
 desktop or home screen and a window without browser tabs and toolbars.
 
 - **Chrome and Edge** (desktop and Android): use the install icon in the address bar,
-  or **Install app** in the account menu (the avatar at the bottom of the left rail).
+  or **Install app** in the account menu (the avatar at the bottom of the left rail; on a phone,
+  at the bottom right of the chats menu).
   The menu item appears only when the browser can install the app.
 - **iPhone and iPad** (Safari): tap **Share**, then **Add to Home Screen**. The
   **Install app** menu item shows these steps.

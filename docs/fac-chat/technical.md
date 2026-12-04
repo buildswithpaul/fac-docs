@@ -521,6 +521,12 @@ These apply on touch screens (`pointer: coarse`); desktop is unchanged.
   the theme the app last showed (the `fac_chat_paint` key in `localStorage`, written by the
   theme store), or the OS colour scheme on a first launch. Once the theme store applies the
   real theme it removes the `data-boot-paint` attribute and the stylesheet takes over.
+- **iPhone launch screens.** Before the page itself loads, iOS shows the
+  `apple-touch-startup-image` that matches the phone's exact screen, or a white screen when
+  none does. `index.html` links one per iPhone screen size (iPhone SE to iPhone 17 Pro Max)
+  in light and dark, from `public/splash/`: the icon on `--ql-bg`. They are left out of the
+  service worker's precache (`globIgnores` in `vite.config.js`): iOS reads them from the
+  page's links, so precaching would only download 22 images onto every device.
 - **Screen-to-screen fade.** Route changes run through the View Transitions API, a 180 ms
   cross-fade. The first screen, same-path changes (a query string), reduced-motion users
   and browsers without the API keep the instant swap.
@@ -537,6 +543,14 @@ These apply on touch screens (`pointer: coarse`); desktop is unchanged.
   scroll.
 - **Haptics.** Sending a message and opening the drawer with a swipe give a short
   vibration on Android. iOS has no web vibration, so there this does nothing.
+- **Phone layout (640 px and below).** The drawer's icon rail becomes a row along its
+  bottom (`flex-direction: column-reverse` on the drawer), so chat titles get the drawer's
+  full width and the account menu opens upwards from the avatar at the right of that row.
+  The chat header drops its help button: **Help & Feedback** is in the account menu. A
+  settings section shows a back arrow and its own name in the header in place of the menu
+  button. The bell's notifications panel spans the screen just below the bell, measured
+  when it opens, instead of hanging from it off the left edge. On any touch screen
+  (`hover: none`), a chat's options button and the new-project button take 44 px.
 
 ### Phone features of the installed app
 
