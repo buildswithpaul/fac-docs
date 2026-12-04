@@ -30,6 +30,6 @@ The installed app works like the other apps on your phone:
 - **Swipe from the left edge** of the screen to open your chats, and swipe left to close them. The menu button at the top still works too.
 - **Pulling down does not reload the page**, so you will not lose your place by accident.
 - **On Android, your phone gives a short buzz** when you send a message or open your chats with a swipe.
-- **Share into FAC Chat (Android).** In another app, tap **Share** and choose **FAC Chat**. A new chat opens with the text in the message box and any PDF, image or spreadsheet attached. Nothing is sent until you add what you want done and tap send. iPhones do not offer installed web apps in the share sheet.
+- **Share into FAC Chat (Android).** In another app, tap **Share** and choose **FAC Chat**. A new chat opens showing what you shared. Tap **Add to message** to put the text in the message box and attach any PDF, image or spreadsheet, or **Discard** to drop it. Nothing is sent until you add what you want done and tap send. iPhones do not offer installed web apps in the share sheet.
 - **Shortcuts.** Long-press the FAC Chat icon for **New chat** and **Pages**.
 - **A dot on the icon** shows while FACO is waiting for you to approve something.

@@ -544,9 +544,13 @@ These apply on touch screens (`pointer: coarse`); desktop is unchanged.
   `/copilot/share-target` with `title`, `text`, `url` and `files`, limited to the file
   types the composer can upload. The service worker answers it: it keeps the share in
   the `fac-chat-share` cache and answers `303` to `/copilot/chat?shared=1`, so a reload
-  never posts it again. The chat takes the share once: the text (title, text and URL,
-  each left out when another part already contains it) becomes the new chat's draft, and
-  the files go to the composer as if picked with the attach button. Nothing is sent.
+  never posts it again. The chat takes the share once and offers it in a "Shared from
+  another app" card. Only **Add to message** applies it: the text (title, text and URL,
+  each left out when another part already contains it) becomes the draft, and the files
+  go to the composer as if picked with the attach button. Nothing is sent. The offer
+  step is deliberate: any website can POST a form to the share target, a service worker
+  cannot tell that from the OS share sheet (fetch metadata never reaches it), and the
+  composer uploads files as soon as they are attached.
   Android's share sheet offers installed apps; iOS does not support share targets.
 - **Shortcuts.** The manifest lists **New chat** (`/copilot/chat`) and **Pages**
   (`/copilot/pages`), shown on a long press of the app icon.
