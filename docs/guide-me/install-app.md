@@ -28,7 +28,7 @@ Apple's browsers do not offer an install prompt. Choose **Install app** and FAC 
 The installed app works like the other apps on your phone:
 
 - **Your messages are on the right**, in a bubble, and FACO's answers use the full width of the screen.
-- **Swipe from the left edge** of the screen to open your chats, and swipe left to close them. The menu button at the top still works too.
+- **Swipe right** anywhere on the screen to open your chats, and swipe left to close them. Start a little in from the edge: a swipe from the very edge is your phone's own back gesture. The menu button at the top still works too.
 - **Your chats use the whole menu.** The icons for Knowledge, Agents, Pages, Connections and Usage sit in a row along the bottom of the menu, with your avatar at the right. Tap the avatar for **Settings**, **Help & Feedback** and **Logout**.
 - **Settings work like a phone app.** Open a section, and the arrow at the top left takes you back to the list.
 - **Notifications fit the screen.** Tap the bell at the top to see FAC Chat's notifications across the width of your phone.

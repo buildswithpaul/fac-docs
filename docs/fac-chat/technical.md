@@ -533,11 +533,13 @@ These apply on touch screens (`pointer: coarse`); desktop is unchanged.
   drawer: `installDrawerNavigation` (a router `beforeEach`) closes the drawer and waits two
   frames before the navigation continues, so its slide runs while the new screen renders,
   and the drawer's slide is that move's motion.
-- **Swipe the drawer.** Below 1024 px, a swipe from the left edge (within 24 px) opens the
-  chat list and follows the finger; a swipe to the left closes it. A drag past 35% of the
-  drawer, or a quick flick, decides. A mostly-vertical move is left to the page as a
-  scroll. Opening from the edge works only in the installed app (`display-mode:
-  standalone`): in a browser tab the edge swipe is the browser's own back gesture.
+- **Swipe the drawer.** Below 1024 px, a swipe to the right opens the chat list and follows
+  the finger; a swipe to the left closes it. A drag past 35% of the drawer, or a quick
+  flick, decides. A mostly-vertical move is left to the page as a scroll. An opening swipe
+  starts anywhere except the 24 px strip along the left edge, which Safari, iOS Home Screen
+  apps and Android gesture navigation keep for going back and a page cannot claim. Some
+  swipes are left alone too: on a text field, across something that scrolls sideways (a
+  wide table, a code block), and a drag after a long press, which is selecting text.
 - **Touch feedback.** Buttons dim while pressed. A long press on a button, tab, menu item
   or the navigation no longer selects its label or opens the link callout; message text
   keeps normal selection. Grey tap highlights are off.
