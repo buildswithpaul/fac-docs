@@ -529,7 +529,10 @@ These apply on touch screens (`pointer: coarse`); desktop is unchanged.
   page's links, so precaching would only download 22 images onto every device.
 - **Screen-to-screen fade.** Route changes run through the View Transitions API, a 180 ms
   cross-fade. The first screen, same-path changes (a query string), reduced-motion users
-  and browsers without the API keep the instant swap.
+  and browsers without the API keep the instant swap. So does a move made from the open
+  drawer: `installDrawerNavigation` (a router `beforeEach`) closes the drawer and waits two
+  frames before the navigation continues, so its slide runs while the new screen renders,
+  and the drawer's slide is that move's motion.
 - **Swipe the drawer.** Below 1024 px, a swipe from the left edge (within 24 px) opens the
   chat list and follows the finger; a swipe to the left closes it. A drag past 35% of the
   drawer, or a quick flick, decides. A mostly-vertical move is left to the page as a
@@ -543,6 +546,11 @@ These apply on touch screens (`pointer: coarse`); desktop is unchanged.
   scroll.
 - **Haptics.** Sending a message and opening the drawer with a swipe give a short
   vibration on Android. iOS has no web vibration, so there this does nothing.
+- **The drawer on every screen.** Below 1024 px the drawer shows the chat list on every
+  screen, not only chat. Where a screen passes no list (Pages, Settings, Agents and the
+  rest), `useDrawerChats` reads the chat store and opens, starts and archives chats itself.
+  The drawer keeps its own compositor layer (`will-change: transform`), so a slide starts
+  at once.
 - **Phone layout (640 px and below).** The drawer's icon rail becomes a row along its
   bottom (`flex-direction: column-reverse` on the drawer), so chat titles get the drawer's
   full width and the account menu opens upwards from the avatar at the right of that row.
