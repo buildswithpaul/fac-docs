@@ -530,6 +530,9 @@ On a phone, the installed app behaves like a native chat app:
   button to jump back.
 - **Wide tables scroll inside the answer.** Figures keep their monospace columns; words
   and codes use the normal message font. The page itself never scrolls sideways.
+- **Your messages on the right.** Your messages sit in a bubble on the right and FACO's
+  answers use the full width, without the avatar column the desktop shows, so tables and
+  approval cards get the whole screen. On wider screens nothing changes.
 - **The chosen model is shown.** The model picker shows a short name ("Sonnet 4.6",
   "Auto") instead of an icon.
 - **Links stay in the app.** A link in an answer that points at the site's own address

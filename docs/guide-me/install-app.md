@@ -27,6 +27,7 @@ Apple's browsers do not offer an install prompt. Choose **Install app** and FAC 
 
 The installed app works like the other apps on your phone:
 
+- **Your messages are on the right**, in a bubble, and FACO's answers use the full width of the screen.
 - **Swipe from the left edge** of the screen to open your chats, and swipe left to close them. The menu button at the top still works too.
 - **Pulling down does not reload the page**, so you will not lose your place by accident.
 - **On Android, your phone gives a short buzz** when you send a message or open your chats with a swipe.
@@ -38,7 +39,7 @@ The installed app works like the other apps on your phone:
 
 FAC Chat can tell you when **FACO needs your approval** or **a reply could not finish**, while FAC Chat is not on your screen. The notification shows the chat's title only, never what FACO wrote. Tap it to open that chat.
 
-To turn them on, open **Settings › Notifications** and switch on **Notify me on this device**, then allow notifications when your browser or phone asks. Do this on each phone or computer you use.
+The first time FACO waits for your approval, FAC Chat offers to turn them on below the approval card: tap **Turn on**, or **Not now** to stop it asking on that device. You can also open **Settings › Notifications** and switch on **Notify me on this device**, then allow notifications when your browser or phone asks. Do this on each phone or computer you use.
 
 - **iPhone and iPad:** add FAC Chat to your Home Screen first, open it from there, then turn notifications on. Safari only offers notifications to installed apps.
 - **Signing out** of FAC Chat stops notifications on that device.

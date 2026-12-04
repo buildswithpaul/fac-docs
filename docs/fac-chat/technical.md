@@ -569,7 +569,12 @@ These apply on touch screens (`pointer: coarse`); desktop is unchanged.
   60 seconds to a Redis hash that forgets it after 90. The payload holds the chat title,
   not message content. The VAPID key pair is made on first use and the private key is
   stored encrypted on FAC Chat Settings. Sites need the `pywebpush` dependency
-  (`bench setup requirements`).
+  (`bench setup requirements`). Notifications are opt-in per device, so the chat also
+  offers them where they matter: while the latest reply holds an unanswered approval
+  card, `PushInvite.vue` asks below it, on pages FAC Chat's service worker controls only
+  (never Desk's widget), when the browser supports push, the device has no subscription
+  and the site is not blocked. **Not now** is remembered in `localStorage`
+  (`faco_push_invite_dismissed`); a refused permission prompt ends the offer too.
 
 ## What lives on the backend (not here)
 
