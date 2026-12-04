@@ -538,6 +538,22 @@ These apply on touch screens (`pointer: coarse`); desktop is unchanged.
 - **Haptics.** Sending a message and opening the drawer with a swipe give a short
   vibration on Android. iOS has no web vibration, so there this does nothing.
 
+### Phone features of the installed app
+
+- **Share target.** The manifest's `share_target` takes a multipart POST to
+  `/copilot/share-target` with `title`, `text`, `url` and `files`, limited to the file
+  types the composer can upload. The service worker answers it: it keeps the share in
+  the `fac-chat-share` cache and answers `303` to `/copilot/chat?shared=1`, so a reload
+  never posts it again. The chat takes the share once: the text (title, text and URL,
+  each left out when another part already contains it) becomes the new chat's draft, and
+  the files go to the composer as if picked with the attach button. Nothing is sent.
+  Android's share sheet offers installed apps; iOS does not support share targets.
+- **Shortcuts.** The manifest lists **New chat** (`/copilot/chat`) and **Pages**
+  (`/copilot/pages`), shown on a long press of the app icon.
+- **Icon badge.** While the open conversation waits on an approval, the Badging API
+  puts a dot on the installed app's icon, and clears it once nothing waits. It is a dot,
+  not a count, because the page only knows the open conversation.
+
 ## What lives on the backend (not here)
 
 The following are handled by the managed FAC Cloud backend and are
