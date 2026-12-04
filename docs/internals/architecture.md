@@ -146,14 +146,15 @@ mcp/
 ```
 
 **Transport:** StreamableHTTP (HTTP POST requests)
-**Protocol:** MCP 2024-11-05 to 2025-06-18 (handshake era) and 2026-07-28 (stateless era), JSON-RPC 2.0
+**Protocol:** MCP 2024-11-05 to 2025-11-25 (handshake era) and 2026-07-28 (stateless era), JSON-RPC 2.0
 **Endpoint:** `/api/method/frappe_assistant_core.api.fac_endpoint.handle_mcp`
 **Authentication:** OAuth 2.0 Bearer tokens
 
 **Protocol eras and extensions:**
 
-`mcp/protocol.py` decides each request's era. A handshake-era client starts with `initialize` and
-gets the same behaviour as before 3.4.1. A stateless-era (2026-07-28) request carries its version
+`mcp/protocol.py` decides each request's era. A handshake-era client starts with `initialize`, and
+`negotiate_handshake_version` answers with the version it asked for, or 2025-11-25 when FAC does not
+serve that one. A stateless-era (2026-07-28) request carries its version
 and client capabilities on every request, and the server reads from them what the client can take.
 In that era only, the server also offers three things. `server/discover` advertises the skills and
 tasks extensions, and `mcp/skills.py` serves the Published Workflow skills as `skill://` SKILL.md
