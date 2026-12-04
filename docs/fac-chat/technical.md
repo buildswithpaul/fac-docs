@@ -511,6 +511,33 @@ server or nginx change.
 
 The Desk widget is built separately and has no service worker.
 
+### Feeling like an app on touch screens
+
+What separates an installed app from a web page is mostly how it answers the finger.
+These apply on touch screens (`pointer: coarse`); desktop is unchanged.
+
+- **Launch paint.** An inline script in the page head paints the root background before
+  any CSS or script loads, so an installed app does not flash white at start-up. It uses
+  the theme the app last showed (the `fac_chat_paint` key in `localStorage`, written by the
+  theme store), or the OS colour scheme on a first launch. Once the theme store applies the
+  real theme it removes the `data-boot-paint` attribute and the stylesheet takes over.
+- **Screen-to-screen fade.** Route changes run through the View Transitions API, a 180 ms
+  cross-fade. The first screen, same-path changes (a query string), reduced-motion users
+  and browsers without the API keep the instant swap.
+- **Swipe the drawer.** Below 1024 px, a swipe from the left edge (within 24 px) opens the
+  chat list and follows the finger; a swipe to the left closes it. A drag past 35% of the
+  drawer, or a quick flick, decides. A mostly-vertical move is left to the page as a
+  scroll. Opening from the edge works only in the installed app (`display-mode:
+  standalone`): in a browser tab the edge swipe is the browser's own back gesture.
+- **Touch feedback.** Buttons dim while pressed. A long press on a button, tab, menu item
+  or the navigation no longer selects its label or opens the link callout; message text
+  keeps normal selection. Grey tap highlights are off.
+- **No page bounce.** `overscroll-behavior: none` on the page stops the rubber-band bounce
+  and pull-to-refresh, so pulling down never reloads the app. Lists inside the app still
+  scroll.
+- **Haptics.** Sending a message and opening the drawer with a swipe give a short
+  vibration on Android. iOS has no web vibration, so there this does nothing.
+
 ## What lives on the backend (not here)
 
 The following are handled by the managed FAC Cloud backend and are

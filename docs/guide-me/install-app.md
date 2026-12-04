@@ -22,3 +22,11 @@ The item appears only while your browser offers to install FAC Chat. If it is mi
 ## On an iPhone or iPad
 
 Apple's browsers do not offer an install prompt. Choose **Install app** and FAC Chat tells you how: tap **Share**, then **Add to Home Screen**.
+
+## Using the installed app on a phone
+
+The installed app works like the other apps on your phone:
+
+- **Swipe from the left edge** of the screen to open your chats, and swipe left to close them. The menu button at the top still works too.
+- **Pulling down does not reload the page**, so you will not lose your place by accident.
+- **On Android, your phone gives a short buzz** when you send a message or open your chats with a swipe.
