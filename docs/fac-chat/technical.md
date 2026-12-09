@@ -28,7 +28,7 @@ whether it should render for the current user before loading the panel or buildi
 UI. The panel mounts inside its own **Shadow DOM**, so its styles never leak into Desk
 and Desk's styles never reach it. It follows Desk's light/dark theme live.
 
-Where the panel opens depends on the screen width:
+Where the panel opens depends on the screen size:
 
 - **Desktop (1024px and wider):** a 400×650 panel next to the launcher, above it when
   it fits, otherwise below it.
@@ -36,6 +36,10 @@ Where the panel opens depends on the screen width:
 - **Phone (480px and narrower, a phone held upright):** a sheet from the bottom edge,
   85% of the visible height, so the message box stays clear of the browser's toolbar.
   The top of the Desk page stays in view, dimmed; tapping it closes the widget.
+- **Phone held sideways (480px tall or less, wider than tall, under 1024px wide):** a
+  full-height panel on the right, 420px wide (the whole width on a narrower screen). The
+  left of the Desk page stays in view, dimmed; tapping it closes the widget. A bottom
+  sheet would be only a sliver at that height.
 
 That server check returns two independent flags:
 
