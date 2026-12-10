@@ -627,6 +627,8 @@ happening on the same request, try a smaller request.
 - **[Continuing a previous conversation](./conversation-recall)** — how the assistant
   finds and reads your own earlier conversations, and the limitation worth knowing
   before you rely on it.
+- **[Marketplace](./marketplace)** — add skills, prompts and pages from a git repo as
+  packs, and keep them up to date inside clear limits.
 - **[Technical (client side)](./technical)** — how the widget mounts on Desk pages,
   how streamed responses are rendered, and how a session follows you between the
   widget and the SPA (and the mobile app, once it ships).

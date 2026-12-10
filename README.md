@@ -34,7 +34,8 @@ docs/
 ├── guide-me/              Step-by-step walkthroughs with screenshots
 ├── api/
 ├── fac-chat/              FAC Chat: overview, attachments, suggestions,
-│                          browser diagnostics, conversation recall, technical
+│                          browser diagnostics, conversation recall, marketplace,
+│                          technical
 ├── internals/
 └── reference/
 ```
