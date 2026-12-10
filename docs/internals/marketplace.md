@@ -113,7 +113,7 @@ that commit, not from the branch name.
   *Update available*. A pack whose update would let a page read or change more, or would add a
   page, is left for an admin to confirm. A commit the admin rolled back from is skipped too
   (see [Roll back](#roll-back))
-  ([install.py:672](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/install.py#L672)).
+  ([install.py:690](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/install.py#L690)).
 - A pack shows *Update available* only when both its commit and its version differ from the
   installed ones, so a commit that does not change the version number is not offered
   ([sync.py:119](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/sync.py#L119)).
@@ -142,7 +142,7 @@ Only the official repo's block list counts; a block list in any other repo is ig
 
 ### Install
 
-[install.py:532](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/install.py#L532) takes the pack, a role list for each page, and the
+[install.py:550](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/install.py#L550) takes the pack, a role list for each page, and the
 commit the admin previewed.
 
 1. **Consent is bound to a commit.** The preview returns the commit it showed. If the catalogue
@@ -179,23 +179,23 @@ existing Prompt Category. If it does not, the install is blocked with
 
 ### Update
 
-[install.py:629](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/install.py#L629) moves the records to the catalogue version. It keeps
+[install.py:647](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/install.py#L647) moves the records to the catalogue version. It keeps
 record names, roles and sharing. Records whose hash changed are rewritten, new items are
 created, and items the pack dropped are deleted, but only if the record is still the pack's.
 
 A version that lets a page read or change more, or that adds a page, runs only when
 `confirmed_commit` equals the catalogue commit the admin previewed
-([install.py:364](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/install.py#L364)). The scheduler never confirms. If the commit moved
+([install.py:382](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/install.py#L382)). The scheduler never confirms. If the commit moved
 after the preview, the update is refused with "This pack changed since you previewed it".
 
 **Opt-out by deleting a record.** If an admin deletes a pack's page, skill or prompt on the site,
 the site has opted out of that item. Updates and rollbacks skip it and report "deleted on this
 site", even if a local record is later made with the same name
-([install.py:241](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/install.py#L241)).
+([install.py:259](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/install.py#L259)).
 
 ### Roll back
 
-Every update keeps the version it replaced. [install.py:649](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/install.py#L649) moves
+Every update keeps the version it replaced. [install.py:667](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/install.py#L667) moves
 back to it. It works from the stored metadata, so it does no download. Only one step back is
 kept, and it needs the same confirmation as an update when the older manifest grants more than
 the page has now.
@@ -204,11 +204,11 @@ the page has now.
 back from, and the nightly auto-update skips that commit; it resumes when the repo moves to a
 newer commit. An admin can still update to the held commit by hand, which clears the hold. A
 rollback keeps no earlier version, so **Roll back** is offered only when one exists and never
-moves forward ([install.py:364](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/install.py#L364)).
+moves forward ([install.py:382](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/install.py#L382)).
 
 ### Uninstall
 
-[install.py:659](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/install.py#L659) deletes the records that are still linked to the
+[install.py:677](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/install.py#L677) deletes the records that are still linked to the
 pack, then the pack. A record that was unlinked, or a page the site opted out of, is left alone.
 A repo cannot be removed while one of its packs is installed, and the official repo cannot be
 removed.
@@ -356,12 +356,14 @@ anyway.
 ## Sites that used packs from FAC Cloud
 
 On a site that already used FAC Cloud packs, the packs it had turned on are installed from the
-official repo automatically ([migration.py:98](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/migration.py#L98)). A site that does not use FAC Cloud is unaffected.
+official repo automatically ([migration.py:99](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/migration.py#L99)). A site that does not use FAC Cloud is unaffected.
 
-- A pack the site lacks a requirement for is not installed. It is kept in a list, and System
-  Managers see it in the **Packs** tab as a notice: "These packs from FAC Cloud could not be
-  installed yet", with what each one needs and a link to the pack. Install it there once the
-  requirement is met; installing it takes it off the list ([api.py:156](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/api.py#L156)).
-- If an install fails for another reason, or FAC Cloud or the official repo cannot be reached,
-  the move stays pending and is tried again later. Only a run that processed every pack finishes
-  it.
+- A pack the installer refuses is not installed: it is blocked, invalid, reads or writes a
+  doctype no page may touch, or needs something the site lacks
+  ([install.py:161](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/install.py#L161)). It is kept in a list, and System Managers see
+  it in the **Packs** tab as a notice: "These packs from FAC Cloud could not be installed", with
+  the reason for each one and a link to the pack. Install it there once the reason no longer
+  applies; installing it takes it off the list ([api.py:156](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/api.py#L156)). A refused
+  pack does not hold the move open, because retrying would refuse it again.
+- If an install fails unexpectedly, or FAC Cloud or the official repo cannot be reached, the move
+  stays pending and is tried again later. Only a run in which no install failed finishes it.

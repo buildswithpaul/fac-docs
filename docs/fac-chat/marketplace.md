@@ -66,8 +66,9 @@ repo gives packs a version history and an author, and the manifest and the lock 
 pack inside clear limits. You decide which repos to trust.
 
 If you used packs through FAC Cloud before, they are moved to the marketplace for you. A pack
-your site cannot take yet, for example because it needs an app you have not installed, is listed
-in the **Packs** tab with what it needs, so you can install it once the requirement is met.
+your site cannot take, for example because it needs an app you have not installed or the
+marketplace has blocked it, is listed in the **Packs** tab with the reason, so you can install it
+once that no longer applies.
 
 ## Deep dive
 
