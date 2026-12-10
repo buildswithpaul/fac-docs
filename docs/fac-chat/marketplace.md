@@ -24,8 +24,11 @@ available to them.
 - You can see exactly what a pack will add, and what each page may read or change, before
   anything is installed.
 - You can update a pack, or go back one version, without losing the roles and sharing you set.
-- A pack cannot reach into sensitive data such as users, roles or scripts. Those doctypes are
-  closed to every pack page.
+- A pack page cannot touch the parts of the site that decide who may do what, run code, hold
+  settings or credentials, or send data out: users and roles, scripts, web pages, print formats,
+  email, webhooks and the like. Every doctype of Frappe's own system modules is closed to pack
+  pages, apart from ToDo, Note and Event, and so is every child table. The admin still approves
+  what each page may read and change in your business data.
 
 ## How it works
 
@@ -37,7 +40,14 @@ available to them.
    version you previewed, so if the pack changes in between, FAC asks you to review it again.
 4. **Update or roll back.** A new version shows what was added, removed and changed. If a page
    would gain access, or a new page arrives, you confirm it first. You can roll back one version.
-5. **Uninstall.** The pack's records are removed. A page you deleted yourself stays deleted.
+   After a rollback, automatic updates leave that pack alone until a newer version is released,
+   so a bad release does not come back overnight.
+5. **Uninstall.** The pack's records are removed. A page, skill or prompt you deleted yourself
+   stays deleted, and updates do not bring it back.
+
+If the marketplace blocks a pack, its pages stop opening and show why, and its skills and prompts
+stop reaching the assistant. They come back as they were when the block is lifted or the pack is
+updated to a fixed version.
 
 Installed records are **locked**: you cannot edit them, so a pack stays what its author shipped.
 To change one, make a **local copy**, which is yours to edit and is never touched by updates.
@@ -55,7 +65,9 @@ Pages and skills are powerful, and sharing them used to mean copying text betwee
 repo gives packs a version history and an author, and the manifest and the lock keep a shared
 pack inside clear limits. You decide which repos to trust.
 
-If you used packs through FAC Cloud before, they are moved to the marketplace for you.
+If you used packs through FAC Cloud before, they are moved to the marketplace for you. A pack
+your site cannot take yet, for example because it needs an app you have not installed, is listed
+in the **Packs** tab with what it needs, so you can install it once the requirement is met.
 
 ## Deep dive
 
