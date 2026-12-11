@@ -122,5 +122,5 @@ Every feature in one place, with a line on what it is and a link to the guide. F
 | FAC Admin | One page for tools, prompts, skills and settings | [FAC Admin page](/guides/fac-admin) · [Change a FAC setting](/guide-me/fac-admin-settings) |
 | Plugins | Switch groups of tools on or off | [Plugin management](/guides/plugin-management) |
 | Tool access | Limit a tool to roles or to named users | [Tool management](/guides/tool-management) |
-| Audit log | A record of every tool call | [FAC Admin page](/guides/fac-admin) |
+| Audit log | A record of every tool call | [Audit Log](/guides/audit-log) |
 | Updating | Keep FAC up to date | [Updating](/getting-started/updating) |
