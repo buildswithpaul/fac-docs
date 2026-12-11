@@ -62,7 +62,7 @@ To follow that trace in FAC, open **/app/assistant-audit-log/view/report** and f
 
 ### Finding the data source of an answer
 
-There is no separate data-source field. A row's **Input Data** names the tool and the exact DocType, report and filters it read, and **Output Data** holds what came back. Those two fields show which data an answer came from.
+There is no separate data-source field. A row's **Input Data** names the tool and the exact DocType, report and filters it read. **Output Data** holds a [shortened copy](./audit-log#output-is-a-summary-not-the-full-result) of what came back: its totals and first few records, not every value.
 
 ### What FAC does not do yet
 
@@ -80,9 +80,9 @@ Work through these in order. Each step either finds the cause or rules out one p
 **1. Check the audit log for the user.**
 Filter the [Audit Log](./audit-log) by **User**, the time they were testing, and **Status** is not `Success`.
 
-- **Rows with `Permission Denied`.** The user lacks the Frappe permission the tool needs. Check their roles and **User Permissions**, such as company or branch restrictions.
-- **Rows with `Error`.** Read **Error Type** and **Error Message**. `ValidationError` usually means a wrong field, filter or report name in the arguments. The matching **Error Log** entry has more detail.
-- **Rows with `Timeout`, or a very long Execution Time.** The query is too heavy. Ask the client to narrow the date range or filters, or use a summary report rather than listing raw records.
+- **`Error` rows with `ToolReportedError`.** Read the **Error Message**. *Insufficient read permissions for …* or *No permission to access report …* means the user lacks the Frappe permission: check their roles and **User Permissions**, such as company or branch restrictions. A message about a missing record, report or field means the client asked for something that doesn't exist. These rows have no Error Log entry.
+- **`Error` rows with `ValidationError`.** The client sent wrong arguments. The **Error Log** has a matching **Validation Error** entry.
+- **A very long Execution Time.** The query is too heavy. Ask the client to narrow the date range or filters, or use a summary report rather than listing raw records.
 - **No rows at all.** Go to step 2.
 
 **2. No rows: check who the calls run as.**
@@ -100,9 +100,9 @@ On the [FAC Admin page](./fac-admin), under **Tools → Individual Tools**, conf
 **6. Check the server logs.**
 For requests that left no trace in Desk:
 
-- `logs/frappe.log`: `MCP Tool Not Found` and `MCP Tool Execution Error` lines
+- `logs/frappe.log` (and the site's own `logs/frappe.log`): `MCP Tool Not Found` lines, one per call to a tool the user can't use
 - Web server logs: Gunicorn `WORKER TIMEOUT` lines, which mean a request ran past the worker's timeout and was killed
-- Proxy or ingress logs: the HTTP status of each request to `/api/method/frappe_assistant_core.api.fac_endpoint.handle_mcp`. `401` means not signed in, `403` means access refused, and `502` or `504` means the request timed out.
+- Proxy or ingress logs: the HTTP status of each request to `/api/method/frappe_assistant_core.api.fac_endpoint.handle_mcp`. `401` means not signed in, `403` means access refused, and `502` or `504` means the request timed out and the worker was killed.
 
 On Kubernetes, these are the logs of the web pods and the ingress controller, not files in the bench's `logs` folder.
 

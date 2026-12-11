@@ -18,35 +18,47 @@ This page describes FAC 3.4.1. The fields below have existed since FAC 2.4.0. Wh
 | **Source App** | The app that provides the tool. |
 | **User** | The Frappe user the call ran as, which is the user the MCP client signed in as. The tool ran with that user's permissions. |
 | **Status** | `Success`, `Error`, `Timeout` or `Permission Denied`. See [Statuses](#statuses). |
-| **Error Type** | For failures, what kind: `PermissionError`, `ValidationError`, `Timeout`, `ExecutionError`, or `ToolReportedError` when the tool returned a failure instead of raising one. |
+| **Error Type** | For failures, what kind. Mostly `ToolReportedError` (the tool caught the problem and returned it) or `ValidationError` (its arguments were wrong). `ExecutionError`, `PermissionError` and `Timeout` appear when a tool raises one of those instead. |
 | **Execution Time** | Seconds from the start of the call to its result. |
 | **Timestamp** | When the row was written. |
 | **Target DocType** / **Target Document** | The DocType and record the call was about, taken from its `doctype` and `name` arguments. For bulk create or update calls, the DocTypes involved. |
 | **Client ID** | The MCP client that made the call. See [Tracing MCP requests](./tracing-mcp-requests#client-id). |
 | **Session ID** | The caller's session or trace ID. See [Tracing MCP requests](./tracing-mcp-requests#session-id). |
-| **IP Address** | The address the request came from. Behind a load balancer or Kubernetes ingress, this is the address Frappe sees, which depends on your proxy headers. |
+| **IP Address** | The address the request came from: the first address in `X-Forwarded-For` when the request has that header, else the connection's address. Behind a load balancer or Kubernetes ingress, it is the real client only if the proxy sets `X-Forwarded-For`. |
 | **Input Data** | The tool's arguments as JSON. |
-| **Output Data** | The tool's result as JSON, up to 50,000 characters. |
-| **Output Truncated** | Ticked when the output was longer than that and was cut. |
+| **Output Data** | A shortened copy of the tool's result as JSON. See [Output is a summary](#output-is-a-summary-not-the-full-result). |
+| **Output Truncated** | Ticked when the shortened copy was still over 50,000 characters and was cut there. |
 | **Error Message** | The error the tool returned or raised. |
 | **Traceback** | The Python traceback, for calls that raised an exception. |
 
 ### Secrets are redacted
 
-Before a row is written, any argument whose name looks like a credential is replaced with `***REDACTED***`. That covers names containing `password`, `secret`, `api_key`, `auth`, `bearer`, `credential` or `private_key`, and names such as `token` or `access_token`. Counts such as `input_tokens` are kept. The check runs twice: once in the tool and again when the row is written ([`_is_sensitive_key`](https://github.com/buildswithpaul/Frappe_Assistant_Core/blob/v3.4.1/frappe_assistant_core/core/base_tool.py#L53)).
+Before a row is written, any argument whose name looks like a credential is replaced with `***REDACTED***`. That covers names containing `password`, `secret`, `api_key`, `auth`, `bearer`, `credential` or `private_key`, and names such as `token` or `access_token`. Counts such as `input_tokens` are kept. Keys with those names inside the output are redacted the same way. The check runs on the tool's side and again when the row is written ([`_is_sensitive_key`](https://github.com/buildswithpaul/Frappe_Assistant_Core/blob/v3.4.1/frappe_assistant_core/core/base_tool.py#L53)).
+
+### Output is a summary, not the full result
+
+To keep rows small, FAC shortens the result before storing it:
+
+- A list of more than 10 records under a `data` key is replaced by its count, e.g. `[371 items - truncated for logging]`.
+- Any other list of more than 10 items keeps its first 3 items, plus a note of how many more there were.
+- Text longer than 1,000 characters is cut there.
+
+Only then is the 50,000-character cap applied. So **Output Data** shows the shape of an answer, its totals and the first few records. It is not a copy of everything the caller received. Together with **Input Data**, which holds the exact DocType, report and filters, it tells you which data an answer came from, but not every value.
 
 ---
 
 ## Statuses
 
-| Status | When | Also in Error Log? |
-|---|---|---|
-| `Success` | The tool ran and returned a result. | No |
-| `Error` | The tool raised an exception, rejected its arguments (`ValidationError`), or returned a failure (`ToolReportedError`). | Yes, titled **Tool Execution Error** or **Validation Error**. A `ToolReportedError` is not. |
-| `Timeout` | The tool itself raised a timeout. | Yes, titled **Tool Timeout** |
-| `Permission Denied` | The user lacks the Frappe permission the tool needs, such as read on the DocType or the record. | Yes, titled **Permission Error** |
+| Status | Error Type | When | Also in Error Log? |
+|---|---|---|---|
+| `Success` | | The tool ran and returned a result. | No |
+| `Error` | `ToolReportedError` | The tool caught a problem and returned it. **This is the usual failure.** It covers missing permissions (*Insufficient read permissions for Salary Slip*, *No permission to access report …*), records or reports that don't exist, and code that ran too long. | No |
+| `Error` | `ValidationError` | The arguments were wrong: a required argument missing, or a value of the wrong type. | Yes, titled **Validation Error** |
+| `Error` | `ExecutionError` | The tool raised an unexpected exception. The row has the traceback. | Yes, titled **Tool Execution Error** |
+| `Permission Denied` | `PermissionError` | The tool raised Frappe's permission error instead of catching it. | Yes, titled **Permission Error** |
+| `Timeout` | `Timeout` | The tool raised Python's `TimeoutError`, e.g. a network call that timed out. | Yes, titled **Tool Timeout** |
 
-A `Timeout` row means a tool gave up on its own. A request that the web server kills for running too long leaves **no row at all**. See below.
+A user without permission usually produces an `Error` row with `ToolReportedError`, not `Permission Denied`, so filter on **Error Message** as well as **Status**. Code that runs too long also ends as `ToolReportedError`, not `Timeout`. A request that the web server kills for running too long leaves **no row at all**. See below.
 
 ---
 
@@ -56,10 +68,10 @@ The audit log covers tool calls that **reached a tool**. A request that is refus
 
 | Where the request stopped | What the caller sees | Where to look instead |
 |---|---|---|
-| **Not signed in.** Missing, expired or revoked OAuth token, or a wrong API key. | HTTP `401` with a `WWW-Authenticate` header | Web server or ingress access logs. In Desk, check **OAuth Bearer Token** for the user. |
-| **Assistant access is off for the user.** The **Enable Assistant Access** checkbox on the User record is cleared. | HTTP `403`: *Assistant access is disabled for user …* | The User record. Web server access logs. |
-| **The tool is not available to the user.** The tool is disabled, or restricted to roles or users that don't include this user. See [Tool Management](./tool-management). | A tool error: *Tool '…' not found or not available for the current user.* | `logs/frappe.log` (an `MCP Tool Not Found` line) |
-| **The web server killed the request.** A long report ran past the web worker's timeout. | HTTP `502` or `504` from the proxy, or a dropped connection | Web server logs (Gunicorn `WORKER TIMEOUT`), proxy or ingress logs |
+| **Not signed in.** Missing, expired or revoked OAuth token, or a wrong API key. | HTTP `401` with a `WWW-Authenticate` header | Web server or ingress access logs. In Desk, check **OAuth Bearer Token** for the user. No Error Log entry is written. |
+| **Assistant access is off for the user.** The **Enable Assistant Access** checkbox on the User record is cleared. | HTTP `403`: *Assistant access is disabled for user …* | The User record. Web server access logs. No Error Log entry is written. |
+| **The tool is not available to the user.** The tool is disabled, restricted to roles or users that don't include this user, or needs a role the user lacks (e.g. `run_python_code` needs System Manager). See [Tool Management](./tool-management). | A tool error: *Tool '…' not found or not available for the current user.* | `logs/frappe.log` (an `MCP Tool Not Found` line) |
+| **The web server killed the request.** A long report ran past the web worker's timeout. | HTTP `502` or `504` through a proxy or ingress. Gunicorn on its own answers `500`. | Web server logs (Gunicorn `WORKER TIMEOUT`), proxy or ingress logs |
 | **The request never reached the site.** It failed in the MCP client or in a gateway in front of FAC. | Whatever the client or gateway reports | The client's or gateway's own logs |
 
 A killed request leaves no row because the row is written after the tool finishes, inside the same database transaction. When the worker is killed, the transaction is rolled back and the row goes with it.
@@ -72,13 +84,9 @@ For a step-by-step diagnosis, see [Troubleshooting a user whose queries fail](./
 
 ## Who can see the log
 
-| Role | Sees |
-|---|---|
-| `System Manager`, `Assistant Admin`, `Auditor` | Every row |
-| `Assistant User` | Only their own rows |
-| Anyone else | Nothing |
+Only `System Manager` and `Auditor` can open the Assistant Audit Log, and both see every row. Other roles, including `Assistant Admin` and `Assistant User`, get *Insufficient Permission*.
 
-([`get_audit_permission_query_conditions`](https://github.com/buildswithpaul/Frappe_Assistant_Core/blob/v3.4.1/frappe_assistant_core/utils/permissions.py#L57))
+To let another role read the log, add a read permission for it on the DocType with **Role Permissions Manager**.
 
 ---
 
