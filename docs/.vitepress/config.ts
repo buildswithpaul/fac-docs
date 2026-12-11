@@ -154,6 +154,8 @@ export default defineConfig({
 						{ text: 'FAC Admin Page', link: '/guides/fac-admin' },
 						{ text: 'Plugin Management', link: '/guides/plugin-management' },
 						{ text: 'Tool Management', link: '/guides/tool-management' },
+						{ text: 'Audit Log', link: '/guides/audit-log' },
+						{ text: 'Tracing MCP Requests', link: '/guides/tracing-mcp-requests' },
 						{ text: 'Skills', link: '/guides/skills-user-guide' },
 						{ text: 'Setting Up ERPNext by Conversation', link: '/guides/setup-skills' },
 						{ text: 'Bringing Your Data In', link: '/guides/data-migration' },

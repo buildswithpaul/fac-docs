@@ -35,7 +35,7 @@ Bearer is the recommended path for all new integrations.
 
 ## Sessions
 
-The MCP endpoint reads and propagates the `Mcp-Session-Id` (or `MCP-Session-Id`) header. Pass the same session id on subsequent requests in a conversation so the server can correlate them in logs and audit trails.
+The MCP endpoint records a session ID on every audit log row, read from the `Mcp-Session-Id` or `X-Assistant-Session-Id` request header. FAC does not issue a session ID or return one in the response. Send the same ID on every request that belongs together, and you can find them all in the [Audit Log](/guides/audit-log). [Tracing MCP Requests](/guides/tracing-mcp-requests) explains which header is read for each protocol version, the `X-Assistant-Client-Id` header, and how to carry a gateway's trace ID into the log.
 
 ## MCP methods
 

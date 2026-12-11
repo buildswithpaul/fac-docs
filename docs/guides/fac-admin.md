@@ -53,7 +53,7 @@ The left column holds four tabs. **Tools**, **Prompts** and **Skills** show a co
 | **FAC Chat** | Whether FAC Chat is enabled, where it appears (the widget on Desk and the `/copilot` page), a button to enable or disable it, and a link that opens FAC Chat. |
 | **Chat usage** | Messages this month and all time, active users, and credits used, with a 30-day sparkline of daily messages. |
 | **Quick actions** | Links to the **Audit log**, **FAC Chat Settings**, **Assistant settings** and **Open Copilot**. |
-| **Recent activity** | The last few tool calls (tool, user, status, time). Every tool execution is journaled in the [Assistant Audit Log](/api/reference), your record of what the assistant did and for whom. |
+| **Recent activity** | The last few tool calls (tool, user, status, time). Every tool execution is journaled in the [Assistant Audit Log](./audit-log), your record of what the assistant did and for whom. |
 
 The MCP endpoint looks like this:
 
@@ -128,4 +128,5 @@ Saving runs the same checks as the settings form, so an invalid value is rejecte
 | Enable a tool or restrict it to a role | [Tool Management](/guides/tool-management) |
 | Add a reusable prompt | [Prompt Templates](/guides/prompt-templates) |
 | Teach the assistant a workflow | [Skills](/guides/skills-user-guide) |
-| Review what the assistant did | [API Reference → Audit Log](/api/reference) |
+| Review what the assistant did | [Audit Log](./audit-log) |
+| Trace a request or find why a user's queries fail | [Tracing MCP Requests](./tracing-mcp-requests) |

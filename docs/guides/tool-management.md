@@ -28,7 +28,7 @@ The page has:
 - A **status bar** — the FAC server on/off toggle and your **MCP endpoint URL** (copy this into your MCP client).
 - **Stat cards** — enabled plugins, registered tools, tool executions today, prompt templates, and skills.
 - Three tabs — **Tools**, **Prompt Templates**, and **Skills**. Tool access is managed under **Tools**.
-- A **Recent Activity** panel — the last few tool calls, with a link to the full [Assistant Audit Log](/api/reference).
+- A **Recent Activity** panel — the last few tool calls, with a link to the full [Assistant Audit Log](./audit-log).
 
 ### Two views: Plugins vs Individual Tools
 
@@ -255,5 +255,6 @@ External tools from other apps (registered via the `assistant_tools` hook) are d
 
 - [Plugin Management](./plugin-management) — enable/disable whole plugins
 - [Tool Reference](/api/tool-reference) — what each tool does
-- [API Reference](/api/reference) — admin endpoints and the audit log
+- [API Reference](/api/reference) — the MCP endpoint and admin endpoints
+- [Audit Log](./audit-log) — what every tool call records
 - [Architecture](/internals/architecture) — how the registry enforces access
