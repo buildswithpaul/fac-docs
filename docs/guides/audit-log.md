@@ -84,7 +84,11 @@ For a step-by-step diagnosis, see [Troubleshooting a user whose queries fail](./
 
 ## Who can see the log
 
-Only `System Manager` and `Auditor` can open the Assistant Audit Log, and both see every row. Other roles, including `Assistant Admin` and `Assistant User`, get *Insufficient Permission*.
+`System Manager`, `Assistant Admin` and `Auditor` can open the Assistant Audit Log, and each sees every row. Assistant Admins can read, report on, export and print rows, but not change or delete them. Other roles, including `Assistant User`, get *Insufficient Permission*.
+
+::: info Before FAC 3.4.2
+Only `System Manager` and `Auditor` could open the log. Assistant Admins got *Insufficient Permission* even though the FAC Admin page links to it.
+:::
 
 To let another role read the log, add a read permission for it on the DocType with **Role Permissions Manager**.
 
