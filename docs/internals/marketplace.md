@@ -65,10 +65,10 @@ path to bytes and does no database work.
 ### Download limits
 
 FAC downloads one archive over HTTPS and needs no `git` binary
-([fetch.py:200](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/fetch.py#L200)). The archive is read in memory and never written
+([fetch.py:226](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/fetch.py#L226)). The archive is read in memory and never written
 to disk. Any link, special file, absolute path or `..` segment rejects the whole archive. The
 limits are 20 MB for the download, 64 MB unpacked, 2000 files and 1 MB per file
-([fetch.py:25](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/fetch.py#L25)).
+([fetch.py:26](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/fetch.py#L26)).
 
 ## Hashing
 
@@ -105,13 +105,17 @@ under the repo.
 
 ### Which commit
 
-The rules are in [fetch.py:119](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/fetch.py#L119):
+The rules are in [fetch.py:145](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/fetch.py#L145):
 
 1. **A pinned ref wins.** If the repo has a `ref` (a branch, a tag or a commit), that is what
    is synced.
 2. Otherwise the **highest version tag**. A leading `v` is dropped. Prereleases and dev
    releases are skipped, and tags that are not versions are ignored.
 3. Otherwise the **default branch**.
+
+On GitHub a branch or tag name is read from `/git/ref/heads/…` and then `/git/ref/tags/…`, and an
+annotated tag is followed to its commit. A full 40-character commit is used as given. Only an
+abbreviated commit falls back to `/commits/…`, which GitHub throttles for anonymous callers.
 
 The commit that was resolved is stored with the catalogue row, and every later step works from
 that commit, not from the branch name.
