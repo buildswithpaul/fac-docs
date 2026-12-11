@@ -36,8 +36,10 @@ available to them.
    You can pin it to a branch, tag or commit; if you do not, FAC follows the newest release tag.
 2. **Find a pack.** Narrow the list by what a pack holds (skills, prompts or pages), by repo,
    or by category, such as Manufacturing or HR & Payroll.
-3. **Preview a pack.** The preview lists the skills, prompts and pages, a plain sentence for
-   each thing a page may read or change, and anything your site is missing.
+3. **Preview a pack.** Open a pack to see its skills, prompts and pages with what each one does,
+   a plain sentence for each thing a page may read or change, and the pack's details. If your
+   site is missing something the pack needs, the reason is shown beside **Install**, which stays
+   off until it is fixed.
 4. **Install.** Choose which roles may open each page, then confirm. The install is tied to the
    version you previewed, so if the pack changes in between, FAC asks you to review it again.
 5. **Update or roll back.** A new version shows what was added, removed and changed. If a page

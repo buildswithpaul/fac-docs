@@ -117,7 +117,7 @@ that commit, not from the branch name.
   *Update available*. A pack whose update would let a page read or change more, or would add a
   page, is left for an admin to confirm. A commit the admin rolled back from is skipped too
   (see [Roll back](#roll-back))
-  ([install.py:690](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/install.py#L690)).
+  ([install.py:694](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/install.py#L694)).
 - A pack shows *Update available* only when both its commit and its version differ from the
   installed ones, so a commit that does not change the version number is not offered
   ([sync.py:120](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/sync.py#L120)).
@@ -146,7 +146,7 @@ Only the official repo's block list counts; a block list in any other repo is ig
 
 ### Install
 
-[install.py:550](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/install.py#L550) takes the pack, a role list for each page, and the
+[install.py:554](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/install.py#L554) takes the pack, a role list for each page, and the
 commit the admin previewed.
 
 1. **Consent is bound to a commit.** The preview returns the commit it showed. If the catalogue
@@ -183,7 +183,7 @@ existing Prompt Category. If it does not, the install is blocked with
 
 ### Update
 
-[install.py:647](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/install.py#L647) moves the records to the catalogue version. It keeps
+[install.py:651](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/install.py#L651) moves the records to the catalogue version. It keeps
 record names, roles and sharing. Records whose hash changed are rewritten, new items are
 created, and items the pack dropped are deleted, but only if the record is still the pack's.
 
@@ -199,7 +199,7 @@ site", even if a local record is later made with the same name
 
 ### Roll back
 
-Every update keeps the version it replaced. [install.py:667](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/install.py#L667) moves
+Every update keeps the version it replaced. [install.py:671](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/install.py#L671) moves
 back to it. It works from the stored metadata, so it does no download. Only one step back is
 kept, and it needs the same confirmation as an update when the older manifest grants more than
 the page has now.
@@ -212,7 +212,7 @@ moves forward ([install.py:382](../../../apps/frappe_assistant_core/frappe_assis
 
 ### Uninstall
 
-[install.py:677](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/install.py#L677) deletes the records that are still linked to the
+[install.py:681](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/install.py#L681) deletes the records that are still linked to the
 pack, then the pack. A record that was unlinked, or a page the site opted out of, is left alone.
 A repo cannot be removed while one of its packs is installed, and the official repo cannot be
 removed.
