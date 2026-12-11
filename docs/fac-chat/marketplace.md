@@ -15,7 +15,7 @@ packs live. Every site starts with the official repo, `FAC-Suite/fac-marketplace
 other repos on GitHub or GitLab that you trust.
 
 You open the Marketplace from the navigation rail in FAC Chat. Admins see the **Packs** tab and
-a **Repos** panel. Everyone else sees only **Workflows**, and only when workflow templates are
+a **Repos** panel. Everyone else sees only **Agents**, and only when agent templates are
 available to them.
 
 ## What it solves

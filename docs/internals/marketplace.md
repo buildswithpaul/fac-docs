@@ -346,8 +346,8 @@ The Marketplace view in FAC Chat has two tabs:
 
 | Person | Sees |
 |---|---|
-| System Manager | **Packs**, with the **Repos** panel for adding, syncing, removing and setting auto-update; and **Workflows** when workflow templates are available |
-| Everyone else | Only **Workflows**, and only when workflow templates are available |
+| System Manager | **Packs**, with the **Repos** panel for adding, syncing, removing and setting auto-update; and **Agents** when agent templates are available |
+| Everyone else | Only **Agents**, and only when agent templates are available |
 
 Every repo, pack and install endpoint requires System Manager
 ([api.py:50](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/api.py#L50)). The view only hides what the server would refuse
