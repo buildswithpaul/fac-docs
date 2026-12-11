@@ -34,10 +34,11 @@ available to them.
 
 1. **Add a repo** (admin). Paste a GitHub or GitLab URL. FAC downloads it and lists its packs.
    You can pin it to a branch, tag or commit; if you do not, FAC follows the newest release tag.
-2. **Find a pack.** Narrow the list by what a pack holds (skills, prompts or pages), by repo,
-   or by category, such as Manufacturing or HR & Payroll.
-3. **Preview a pack.** Open a pack to see its skills, prompts and pages with what each one does,
-   a plain sentence for each thing a page may read or change, and the pack's details. If your
+2. **Find a pack.** Narrow the list by repo or by category, such as Manufacturing or
+   HR & Payroll. A pack with pages shows a screenshot of its first page on its card.
+3. **Preview a pack.** Open a pack to see its pages first: each one's screenshots, which you can
+   open full size, and a plain sentence for each thing it may read or change. Below them, one
+   list shows what the assistant gains, each entry tagged as a skill or a prompt. If your
    site is missing something the pack needs, the reason is shown beside **Install**, which stays
    off until it is fixed.
 4. **Install.** Choose which roles may open each page, then confirm. The pages open for those

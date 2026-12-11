@@ -26,18 +26,20 @@ packs/<folder>/skills/<id>.md              YAML front matter + the skill text
 packs/<folder>/prompts/<id>.json           one Prompt Template
 packs/<folder>/pages/<slug>/page.json      title, description, slug, suggested_roles, manifest
 packs/<folder>/pages/<slug>/index.html     the page
-                            script.js, style.css, preview.png (optional)
+                            script.js, style.css (optional)
+                            preview.png, preview-2.png, preview-3.png (optional)
 ```
 
-The parser is [repo_format.py:325](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/repo_format.py#L325). It takes the repo as a map of
+The parser is [repo_format.py:333](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/repo_format.py#L333). It takes the repo as a map of
 path to bytes and does no database work.
 
 - **Only listed packs are read.** A pack folder that `fac-marketplace.json` does not list is
   dropped before parsing ([sync.py:64](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/sync.py#L64)).
 - **Format version.** `format` must be `1`; any other value is refused.
 - **Category.** A pack may name one `category` (text), such as `Manufacturing` or `HR & Payroll`.
-  It is a browsing label: the Packs tab offers a filter built from the categories the listed
-  packs carry, and packs without one appear only under *All categories*. It is not checked
+  It is a browsing label: the Packs tab, which filters by repo and category only, builds its
+  category filter from the categories the listed packs carry, and packs without one appear only
+  under *All categories*. It is not checked
   against a list and is not part of any content hash, so changing it never makes a pack update.
 - **Front matter.** A skill needs YAML front matter between `---` lines. Keys are `skill_id`,
   `title`, `description`, `category`, `skill_type`, `linked_tool` and `requires_app`. The id
@@ -45,7 +47,12 @@ path to bytes and does no database work.
 - **Defaults are applied at parse time**: `skill_type` is `Tool Usage`, `rendering_engine` is
   `Jinja2`, a prompt argument's `argument_type` is `string` and `is_required` is `0`. That keeps
   the catalogue, the hashes and the installed records in agreement
-  ([repo_format.py:27](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/repo_format.py#L27)).
+  ([repo_format.py:29](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/repo_format.py#L29)).
+- **Previews.** A page may ship up to three screenshots, `preview.png`, `preview-2.png` and
+  `preview-3.png`, kept in that order as the page's `preview_paths`. FAC never stores the images:
+  the pack page and the card load them from the repo host at the synced commit. The first page's
+  `preview.png` is the pack's card thumbnail. Each is subject to the 1 MB file limit below. A page
+  without `preview.png` still parses and installs, but adds a sync notice.
 - **Unknown folders** inside a pack, and entries in `pages/` without a `page.json`, are ignored
   with a notice.
 - **A malformed file fails only its own pack.** A broken manifest, a skill without valid front
@@ -90,9 +97,11 @@ Three rules keep the pack's hash and the saved record's hash equal:
 ## Syncing a repo
 
 Adding a repo, pressing **Sync now** and the nightly job all run
-[sync.py:156](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/sync.py#L156). It resolves a commit, downloads that commit, parses it,
+[sync.py:153](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/sync.py#L153). It resolves a commit, downloads that commit, parses it,
 and replaces the repo's catalogue rows. A failure is stored on the repo as its sync error and
-nothing else changes.
+nothing else changes. A sync that succeeds stores its notices (an ignored folder, a page with no
+preview) on the repo as `sync_notices`, replacing the last sync's, and the Repos panel lists them
+under the repo.
 
 ### Which commit
 
@@ -111,42 +120,42 @@ that commit, not from the branch name.
 
 - The nightly job at midnight ([hooks.py:160](../../../apps/frappe_assistant_core/frappe_assistant_core/hooks.py#L160))
   syncs the official repo first, then the others. Each repo has its own savepoint, so one
-  failing repo does not stop the rest ([sync.py:389](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/sync.py#L389)).
+  failing repo does not stop the rest ([sync.py:388](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/sync.py#L388)).
 - **Auto-update is set per repo.** It is on for the official repo and off for a repo you add.
   After the syncs, the job updates installed packs of auto-update repos that show
   *Update available*. A pack whose update would let a page read or change more, or would add a
   page, is left for an admin to confirm. A commit the admin rolled back from is skipped too
   (see [Roll back](#roll-back))
-  ([install.py:695](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/install.py#L695)).
+  ([install.py:709](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/install.py#L709)).
 - A pack shows *Update available* only when both its commit and its version differ from the
   installed ones, so a commit that does not change the version number is not offered
-  ([sync.py:120](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/sync.py#L120)).
+  ([sync.py:117](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/sync.py#L117)).
 - A pack is *Incompatible* when its `min_fac_version` is newer than the FAC on the site.
 
 ### The block list
 
 The official repo may carry a `blocklist.json`. Its entries are stored at each official sync
-([sync.py:195](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/sync.py#L195)) and applied to **every** repo, matched by the
+([sync.py:194](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/sync.py#L194)) and applied to **every** repo, matched by the
 repo's canonical URL and the pack id.
 
 An entry blocks a pack when it has no `commit` and no `content_hash` (the whole pack), or when
 its `commit` or `content_hash` matches the pack's commit or any item hash
-([sync.py:240](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/sync.py#L240)). A blocked catalogue row cannot be installed. A
+([sync.py:239](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/sync.py#L239)). A blocked catalogue row cannot be installed. A
 blocked installed pack gets the status *Blocked*, its pages stop opening, and **its skills and
 prompts stop being served**: skills move to `Deprecated` and prompts to `Archived`, so FAC Chat
-and MCP clients no longer receive them ([sync.py:355](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/sync.py#L355)). Each item remembers the status it had. The state is
+and MCP clients no longer receive them ([sync.py:354](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/sync.py#L354)). Each item remembers the status it had. The state is
 recomputed on every sync from the stored entries, so removing an entry unblocks the pack and puts
 each skill and prompt back to its earlier status; so does the update that fixes a blocked pack.
 The *Blocked* status is written before any item changes, and each item changes on its own: a
 record that will not save is logged and gets its status written directly, so one bad record never
-undoes the block ([sync.py:327](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/sync.py#L327)).
+undoes the block ([sync.py:326](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/sync.py#L326)).
 Only the official repo's block list counts; a block list in any other repo is ignored.
 
 ## Install, update, roll back, uninstall
 
 ### Install
 
-[install.py:555](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/install.py#L555) takes the pack, a role list for each page, and the
+[install.py:569](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/install.py#L569) takes the pack, a role list for each page, and the
 commit the admin previewed.
 
 1. **Consent is bound to a commit.** The preview returns the commit it showed. If the catalogue
@@ -184,7 +193,7 @@ existing Prompt Category. If it does not, the install is blocked with
 
 ### Update
 
-[install.py:652](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/install.py#L652) moves the records to the catalogue version. It keeps
+[install.py:666](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/install.py#L666) moves the records to the catalogue version. It keeps
 record names, roles and sharing. Records whose hash changed are rewritten, new items are
 created, and items the pack dropped are deleted, but only if the record is still the pack's.
 
@@ -200,7 +209,7 @@ site", even if a local record is later made with the same name
 
 ### Roll back
 
-Every update keeps the version it replaced. [install.py:672](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/install.py#L672) moves
+Every update keeps the version it replaced. [install.py:686](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/install.py#L686) moves
 back to it. It works from the stored metadata, so it does no download. Only one step back is
 kept, and it needs the same confirmation as an update when the older manifest grants more than
 the page has now.
@@ -213,7 +222,7 @@ moves forward ([install.py:383](../../../apps/frappe_assistant_core/frappe_assis
 
 ### Uninstall
 
-[install.py:682](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/install.py#L682) deletes the records that are still linked to the
+[install.py:696](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/install.py#L696) deletes the records that are still linked to the
 pack, then the pack. A record that was unlinked, or a page the site opted out of, is left alone.
 A repo cannot be removed while one of its packs is installed, and the official repo cannot be
 removed.
@@ -227,7 +236,7 @@ also refuses creating a record that claims a pack, and linking a record to one. 
 owner, roles and the published flag stay editable.
 
 To change a pack record, make a local copy
-([api.py:232](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/api.py#L232)). The copy is a new record with `-copy` added to its
+([api.py:235](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/api.py#L235)). The copy is a new record with `-copy` added to its
 id:
 
 - A page copy is `Local`, `Only me` and unpublished. The caller needs write access to the source
@@ -368,7 +377,7 @@ official repo automatically ([migration.py:99](../../../apps/frappe_assistant_co
   ([install.py:161](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/install.py#L161)). It is kept in a list, and System Managers see
   it in the **Packs** tab as a notice: "These packs from FAC Cloud could not be installed", with
   the reason for each one and a link to the pack. Install it there once the reason no longer
-  applies; installing it takes it off the list ([api.py:157](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/api.py#L157)). A refused
+  applies; installing it takes it off the list ([api.py:160](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/api.py#L160)). A refused
   pack does not hold the move open, because retrying would refuse it again.
 - If an install fails unexpectedly, or FAC Cloud or the official repo cannot be reached, the move
   stays pending and is tried again later. Only a run in which no install failed finishes it.
