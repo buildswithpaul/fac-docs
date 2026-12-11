@@ -34,15 +34,17 @@ available to them.
 
 1. **Add a repo** (admin). Paste a GitHub or GitLab URL. FAC downloads it and lists its packs.
    You can pin it to a branch, tag or commit; if you do not, FAC follows the newest release tag.
-2. **Preview a pack.** The preview lists the skills, prompts and pages, a plain sentence for
+2. **Find a pack.** Narrow the list by what a pack holds (skills, prompts or pages), by repo,
+   or by category, such as Manufacturing or HR & Payroll.
+3. **Preview a pack.** The preview lists the skills, prompts and pages, a plain sentence for
    each thing a page may read or change, and anything your site is missing.
-3. **Install.** Choose which roles may open each page, then confirm. The install is tied to the
+4. **Install.** Choose which roles may open each page, then confirm. The install is tied to the
    version you previewed, so if the pack changes in between, FAC asks you to review it again.
-4. **Update or roll back.** A new version shows what was added, removed and changed. If a page
+5. **Update or roll back.** A new version shows what was added, removed and changed. If a page
    would gain access, or a new page arrives, you confirm it first. You can roll back one version.
    After a rollback, automatic updates leave that pack alone until a newer version is released,
    so a bad release does not come back overnight.
-5. **Uninstall.** The pack's records are removed. A page, skill or prompt you deleted yourself
+6. **Uninstall.** The pack's records are removed. A page, skill or prompt you deleted yourself
    stays deleted, and updates do not bring it back.
 
 If the marketplace blocks a pack, its pages stop opening and show why, and its skills and prompts
