@@ -30,7 +30,7 @@ graph TB
         end
 
         subgraph "Plugin System"
-            subgraph "Core Plugin - Always Enabled (19 tools)"
+            subgraph "Core Plugin - Always Enabled (20 tools)"
                 CoreTools["Document tools (create, get, update, submit, delete, list)<br/>Search (search_documents, chatgpt_search, chatgpt_fetch)<br/>Metadata (get_doctype_info)<br/>Reports (report_list, report_requirements, generate_report)<br/>Workflow (run_workflow, get_pending_approvals)<br/>Email (send_email)<br/>Builder checks (test_as_user, sandbox_reference, recent_errors)"]
             end
 

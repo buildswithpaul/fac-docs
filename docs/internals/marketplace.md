@@ -240,8 +240,10 @@ also refuses creating a record that claims a pack, and linking a record to one. 
 owner, roles and the published flag stay editable.
 
 To change a pack record, make a local copy
-([api.py:235](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/api.py#L235)). The copy is a new record with `-copy` added to its
-id:
+([local_copy.py:45](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/local_copy.py#L45)). The Marketplace view's button calls it through
+[api.py:222](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/api.py#L222), and the assistant through the
+`copy_marketplace_record` tool. Only a record from a pack can be copied. The copy is a new record
+with `-copy` added to its id:
 
 - A page copy is `Local`, `Only me` and unpublished. The caller needs write access to the source
   page, because a copy carries its script.

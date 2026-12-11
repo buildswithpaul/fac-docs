@@ -41,7 +41,7 @@ Each plugin has an individual configuration record:
 
 ```
 plugins/
-├── core/                  # Always enabled — 19 tools
+├── core/                  # Always enabled — 20 tools
 │   ├── plugin.py
 │   └── tools/             # create_document.py, get_document.py, run_workflow.py, ...
 ├── data_science/          # Optional — 3 tools

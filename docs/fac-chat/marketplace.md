@@ -58,6 +58,8 @@ updated to a fixed version.
 
 Installed records are **locked**: you cannot edit them, so a pack stays what its author shipped.
 To change one, make a **local copy**, which is yours to edit and is never touched by updates.
+Use **Make a local copy** on the pack's page, or ask the assistant to change the record: it makes
+the copy for you (after you approve it) and edits that.
 
 ### Example
 
