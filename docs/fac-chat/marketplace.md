@@ -40,8 +40,10 @@ available to them.
    a plain sentence for each thing a page may read or change, and the pack's details. If your
    site is missing something the pack needs, the reason is shown beside **Install**, which stays
    off until it is fixed.
-4. **Install.** Choose which roles may open each page, then confirm. The install is tied to the
-   version you previewed, so if the pack changes in between, FAC asks you to review it again.
+4. **Install.** Choose which roles may open each page, then confirm. The pages open for those
+   roles straight away; unpublish one from its FAC Page form if you are not ready. The install is
+   tied to the version you previewed, so if the pack changes in between, FAC asks you to review
+   it again.
 5. **Update or roll back.** A new version shows what was added, removed and changed. If a page
    would gain access, or a new page arrives, you confirm it first. You can roll back one version.
    After a rollback, automatic updates leave that pack alone until a newer version is released,

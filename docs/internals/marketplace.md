@@ -117,7 +117,7 @@ that commit, not from the branch name.
   *Update available*. A pack whose update would let a page read or change more, or would add a
   page, is left for an admin to confirm. A commit the admin rolled back from is skipped too
   (see [Roll back](#roll-back))
-  ([install.py:694](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/install.py#L694)).
+  ([install.py:695](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/install.py#L695)).
 - A pack shows *Update available* only when both its commit and its version differ from the
   installed ones, so a commit that does not change the version number is not offered
   ([sync.py:120](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/sync.py#L120)).
@@ -146,7 +146,7 @@ Only the official repo's block list counts; a block list in any other repo is ig
 
 ### Install
 
-[install.py:554](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/install.py#L554) takes the pack, a role list for each page, and the
+[install.py:555](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/install.py#L555) takes the pack, a role list for each page, and the
 commit the admin previewed.
 
 1. **Consent is bound to a commit.** The preview returns the commit it showed. If the catalogue
@@ -166,7 +166,8 @@ What gets created:
   prompt with the same id already exists on the site, that item is skipped and reported, and the
   rest of the pack installs.
 - **Pages** are `Shared`, with `origin` set to `Marketplace`, the roles the admin chose, and
-  **unpublished**. An admin publishes them when ready. A page whose slug is taken gets a free
+  **published**, so they open for those roles (and System Manager) at once. An admin may
+  unpublish one; updates and rollbacks keep that choice. A page whose slug is taken gets a free
   name such as `todo-board-2`.
 
 ### Requirements
@@ -183,23 +184,23 @@ existing Prompt Category. If it does not, the install is blocked with
 
 ### Update
 
-[install.py:651](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/install.py#L651) moves the records to the catalogue version. It keeps
+[install.py:652](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/install.py#L652) moves the records to the catalogue version. It keeps
 record names, roles and sharing. Records whose hash changed are rewritten, new items are
 created, and items the pack dropped are deleted, but only if the record is still the pack's.
 
 A version that lets a page read or change more, or that adds a page, runs only when
 `confirmed_commit` equals the catalogue commit the admin previewed
-([install.py:382](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/install.py#L382)). The scheduler never confirms. If the commit moved
+([install.py:383](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/install.py#L383)). The scheduler never confirms. If the commit moved
 after the preview, the update is refused with "This pack changed since you previewed it".
 
 **Opt-out by deleting a record.** If an admin deletes a pack's page, skill or prompt on the site,
 the site has opted out of that item. Updates and rollbacks skip it and report "deleted on this
 site", even if a local record is later made with the same name
-([install.py:259](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/install.py#L259)).
+([install.py:260](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/install.py#L260)).
 
 ### Roll back
 
-Every update keeps the version it replaced. [install.py:671](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/install.py#L671) moves
+Every update keeps the version it replaced. [install.py:672](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/install.py#L672) moves
 back to it. It works from the stored metadata, so it does no download. Only one step back is
 kept, and it needs the same confirmation as an update when the older manifest grants more than
 the page has now.
@@ -208,11 +209,11 @@ the page has now.
 back from, and the nightly auto-update skips that commit; it resumes when the repo moves to a
 newer commit. An admin can still update to the held commit by hand, which clears the hold. A
 rollback keeps no earlier version, so **Roll back** is offered only when one exists and never
-moves forward ([install.py:382](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/install.py#L382)).
+moves forward ([install.py:383](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/install.py#L383)).
 
 ### Uninstall
 
-[install.py:681](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/install.py#L681) deletes the records that are still linked to the
+[install.py:682](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/install.py#L682) deletes the records that are still linked to the
 pack, then the pack. A record that was unlinked, or a page the site opted out of, is left alone.
 A repo cannot be removed while one of its packs is installed, and the official repo cannot be
 removed.
