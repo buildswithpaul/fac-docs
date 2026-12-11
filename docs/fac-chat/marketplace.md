@@ -60,6 +60,9 @@ Installed records are **locked**: you cannot edit them, so a pack stays what its
 To change one, make a **local copy**, which is yours to edit and is never touched by updates.
 Use **Make a local copy** on the pack's page, or ask the assistant to change the record: it makes
 the copy for you (after you approve it) and edits that.
+A copy does not get the author's later fixes. When an update changes the record you copied, the
+copy's form in Desk says so and links to what changed, and its card under **Pages** shows
+**Original updated**.
 
 ### Example
 

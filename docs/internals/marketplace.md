@@ -240,7 +240,7 @@ also refuses creating a record that claims a pack, and linking a record to one. 
 owner, roles and the published flag stay editable.
 
 To change a pack record, make a local copy
-([local_copy.py:45](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/local_copy.py#L45)). The Marketplace view's button calls it through
+([local_copy.py:97](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/local_copy.py#L97)). The Marketplace view's button calls it through
 [api.py:222](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/api.py#L222), and the assistant through the
 `copy_marketplace_record` tool. Only a record from a pack can be copied. The copy is a new record
 with `-copy` added to its id:
@@ -250,6 +250,14 @@ with `-copy` added to its id:
 - A skill or prompt copy is `Private` and `Draft`.
 
 The copy has no `marketplace_pack`, so the lock does not apply and updates never touch it.
+
+A copy remembers where it came from: `copied_from` (the original's name), `copied_from_hash` (the
+original's content hash) and `copied_from_commit` (the pack's installed commit). Only the
+installer changes a pack record's content, so when the original's hash later differs, an update
+changed it ([local_copy.py:69](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/local_copy.py#L69)). The copy's Desk form then shows a notice
+with a link to the host's comparison of the two commits, and `list_pages` marks the page copy
+`original_updated`. Nothing is shown once the original is uninstalled or unlinked, or to a user
+who cannot read the original.
 
 ## The manifest and the denylist
 
