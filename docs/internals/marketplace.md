@@ -15,7 +15,8 @@ All code lives in `frappe_assistant_core/marketplace/`. The System Manager endpo
 ## The repo format
 
 A marketplace repo is a git repo on `github.com` or `gitlab.com`. FAC reads a worked example
-in its tests, `tests/fixtures/marketplace_repo/`.
+in its tests, `tests/fixtures/marketplace_repo/`. For a step-by-step walkthrough of building one, see
+[Create a Marketplace Repo](../guides/marketplace-repo).
 
 ```
 fac-marketplace.json          { "format": 1, "name": "...", "description": "...", "packs": ["ops-basics"] }

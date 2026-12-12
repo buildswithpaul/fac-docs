@@ -84,6 +84,8 @@ once that no longer applies.
 
 ## Deep dive
 
+To publish your own packs, see [Create a Marketplace Repo](../guides/marketplace-repo).
+
 See [Marketplace — Technical](../internals/marketplace) for the repo format, how content is
 hashed, the sync and update rules, the lock, the manifest and denylist, and when a page is
 refused.
