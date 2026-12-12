@@ -120,6 +120,7 @@ export default defineConfig({
 						{ text: 'Home Page & Suggestions', link: '/fac-chat/suggestions' },
 						{ text: 'Browser Diagnostics', link: '/fac-chat/browser-diagnostics' },
 						{ text: 'Conversation Recall', link: '/fac-chat/conversation-recall' },
+						{ text: 'Marketplace', link: '/fac-chat/marketplace' },
 						{ text: 'Agents, Templates & Triggers', link: '/fac-chat/agents' },
 						{ text: 'Technical (client side)', link: '/fac-chat/technical' },
 					],
@@ -232,6 +233,7 @@ export default defineConfig({
 					items: [
 						{ text: 'Architecture', link: '/internals/architecture' },
 						{ text: 'MCP StreamableHTTP', link: '/internals/mcp-streamable-http' },
+						{ text: 'Marketplace', link: '/internals/marketplace' },
 					],
 				},
 			],

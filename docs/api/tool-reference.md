@@ -1,10 +1,10 @@
 # Tool Reference
 
-Frappe Assistant Core ships **59 built-in tools across 5 plugins**. 41 of them are offered to any MCP client at `/api/method/frappe_assistant_core.api.fac_endpoint.handle_mcp` when every optional plugin is on. The other 18 belong to the `faco` plugin and work only inside FAC Chat.
+Frappe Assistant Core ships **60 built-in tools across 5 plugins**. 42 of them are offered to any MCP client at `/api/method/frappe_assistant_core.api.fac_endpoint.handle_mcp` when every optional plugin is on. The other 18 belong to the `faco` plugin and work only inside FAC Chat.
 
 | Plugin | Tools | Description |
 |---|---|---|
-| `core` | 19 | Always enabled. Document CRUD, search, metadata, reports, workflow, email, builder checks. |
+| `core` | 20 | Always enabled. Document CRUD, search, metadata, reports, workflow, email, builder checks, marketplace copies. |
 | `data_science` | 3 | Optional. Python execution, SQL queries, file content extraction. |
 | `faco` | 18 | Optional, **FAC Cloud only**. Document generation, browser automation, and tools for Frappe CRM, Helpdesk and Insights. These act inside FAC Chat, so they are not offered to other MCP clients. |
 | `migration` | 16 | Optional. Bringing a client's data in from their old system: file imports, opening stock, invoices and balances, a chart of accounts, and whole migration plans. |
@@ -13,7 +13,7 @@ Frappe Assistant Core ships **59 built-in tools across 5 plugins**. 41 of them a
 
 To toggle plugins, see [Plugin Management](../guides/plugin-management). To control which tools each role can call, see [Tool Management](../guides/tool-management).
 
-## Core plugin (19 tools)
+## Core plugin (20 tools)
 
 Always enabled. Provides essential Frappe operations.
 
@@ -197,6 +197,12 @@ Read-only tools the assistant uses while it builds a customisation, so it does n
 | `recent_errors` | Read recent Error Log entries and failed scheduled jobs, newest first, optionally filtered by text such as a script name. Error text can include request data, so treat it as private ([`RecentErrors`](../../../apps/frappe_assistant_core/frappe_assistant_core/plugins/core/tools/recent_errors.py#L47)) |
 
 A permission hook that reads `frappe.session.user` instead of its `user` argument answers `test_as_user` for the caller, not the user being checked. Administrator is always allowed.
+
+### Marketplace (1)
+
+| Tool | Purpose |
+|---|---|
+| `copy_marketplace_record` | Make an editable copy of a FAC Page, FAC Skill or Prompt Template that a marketplace pack installed, since those records are read-only. A page copy is personal and unpublished and needs write access to the original; a skill or prompt copy is a private draft. Asks for approval first ([`CopyMarketplaceRecord`](../../../apps/frappe_assistant_core/frappe_assistant_core/plugins/core/tools/copy_marketplace_record.py#L32)) |
 
 ## Data Science plugin (3 tools)
 
