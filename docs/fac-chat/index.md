@@ -451,9 +451,23 @@ the site so FAC Cloud can spot a setup that will struggle and warn you early:
   for the people expected to chat at once, plus whether the chat relay queue and its workers are
   set up. These are the figures the **Registration health** check in FAC Chat's settings shows you.
 
-It sends counts, version numbers and ok/warning verdicts only: never record contents, record
-names, script code or messages. If any part can't be read, it is left out and the check-in still
+Apart from the marketplace usage below, it sends counts, version numbers and ok/warning verdicts
+only: never record contents, record names, script code or messages. If any part can't be read, it is left out and the check-in still
 goes through ([`site_profile`](../../../apps/frappe_assistant_core/frappe_assistant_core/chat/site_profile.py#L53), [`_send_heartbeat`](../../../apps/frappe_assistant_core/frappe_assistant_core/chat/api/billing/sync.py#L102)).
+
+### Marketplace pack use
+
+The site counts how often marketplace content is used and keeps those counts for 30 days (a daily
+job deletes older rows). It counts a skill's `SKILL.md` being read, a prompt template rendered
+through `prompts/get`, a FAC Page being opened (not a draft preview, not a page that was refused),
+and a chat turn being accepted. A user under a GDPR Art. 18 processing restriction is not counted.
+
+Every check-in (every 6 hours, and only while FAC Cloud chat is enabled and registered) sends the
+installed packs and, for each of the last 7 days, the use of each pack. Your site's own skills,
+prompts and pages are sent as daily totals only, never by name. **It also sends each user's login
+email with their chat-turn counts per surface** (mobile app, phone browser, desktop browser, Desk
+widget, Raven, API). Counting never blocks a page, skill, prompt or turn: if it fails, the failure
+is logged and skipped. The details are in [Marketplace: Technical](../internals/marketplace#usage-counts).
 
 ## Installing FAC Chat
 

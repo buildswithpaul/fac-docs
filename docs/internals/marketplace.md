@@ -382,6 +382,53 @@ Every repo, pack and install endpoint requires System Manager
 ([api.py:51](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/api.py#L51)). The view only hides what the server would refuse
 anyway.
 
+## Usage counts
+
+Each use is one row per day, kind, item and user in the System Manager read-only
+`FAC Usage Count` DocType ([usage.py](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/usage.py#L27)). Rows older than 30 days are
+deleted by a daily job ([purge_old_usage_counts](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/usage.py#L100)). Counting never
+blocks the request: a failure is logged to `frappe_assistant_core.usage` and skipped.
+
+| Kind | Counted when | Where |
+| --- | --- | --- |
+| `skill_read` | A skill's `SKILL.md` is read, not a `skills/get` metadata call | [resources.py:159](../../../apps/frappe_assistant_core/frappe_assistant_core/api/handlers/resources.py#L159) |
+| `prompt_use` | A prompt template is rendered by `prompts/get` | [prompts.py:434](../../../apps/frappe_assistant_core/frappe_assistant_core/api/handlers/prompts.py#L434) |
+| `page_open` | A FAC Page is served. A draft preview and a refused page are not counted | [fac_page.py:136](../../../apps/frappe_assistant_core/frappe_assistant_core/api/fac_page.py#L136) |
+| `turn` | A chat turn is accepted. Not for a user under a GDPR Art. 18 restriction, and not again for a "Send anyway" resend after a low-balance refusal | [messages.py:540](../../../apps/frappe_assistant_core/frappe_assistant_core/chat/api/chat/messages.py#L540) |
+
+### What the heartbeat sends
+
+`site_profile["marketplace"]` is always present, even when empty
+([site_profile.py:104](../../../apps/frappe_assistant_core/frappe_assistant_core/chat/site_profile.py#L104)), and is built by
+[marketplace_section](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/usage_report.py#L36). It is sent only when FAC Cloud chat is
+enabled and registered, every 6 hours:
+
+```json
+{
+  "packs": [
+    {"repo": "github.com/acme/fac-packs", "pack_id": "sales-review", "version": "1.2.0",
+     "status": "Installed", "installed_on": "2026-12-01", "items": 6, "opted_out": 1}
+  ],
+  "days": [
+    {"day": "2026-12-12",
+     "packs": {"github.com/acme/fac-packs#sales-review":
+                {"page_open": 14, "skill_read": 3, "prompt_use": 0, "users": 4}},
+     "own": {"page_open": 40, "skill_read": 12, "prompt_use": 5, "users": 9},
+     "surfaces": {"user@example.com": {"desktop_browser": 12, "mobile_app": 3}}}
+  ]
+}
+```
+
+- `repo` is the repo URL's host and path, lower-case, without scheme, `.git`, credentials or a
+  trailing `/`. `installed_on` and `day` are `YYYY-MM-DD`.
+- `days` covers the last 7 days, lists only days with at least one count, newest first.
+- `own` is the site's own items as totals, never their names; it is omitted when all its counts
+  are 0. A pack with no use that day is omitted from `packs`.
+- **`surfaces` is keyed by Frappe user name, which is the login email (or `Administrator`).** The
+  emails leave the site. Surfaces are `mobile_app`, `phone_browser`, `desktop_browser`, `widget`,
+  `raven` and `api`.
+- At most 50 packs and 200 users per day are sent.
+
 ## Sites that used packs from FAC Cloud
 
 On a site that already used FAC Cloud packs, the packs it had turned on are installed from the
