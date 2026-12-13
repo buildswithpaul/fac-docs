@@ -466,9 +466,10 @@ and a chat turn being accepted. A user under a GDPR Art. 18 processing restricti
 
 Every check-in (every 6 hours, and only while FAC Cloud chat is enabled and registered) sends the
 installed packs and, for each of the last 7 days, the use of each pack. Your site's own skills,
-prompts and pages are sent as daily totals only, never by name. **It also sends each user's login
-email with their chat-turn counts per surface** (mobile app, phone browser, desktop browser, Desk
-widget, Raven, API). Counting never blocks a page, skill, prompt or turn: if it fails, the failure
+prompts and pages are sent as daily totals only, never by name. A use is credited to its pack when
+it is counted, so uninstalling a pack does not move its earlier use into your own totals. **It also
+sends each user's login email with their chat-turn counts per surface** (mobile app, phone browser,
+desktop browser, Desk widget, Raven, API). Counting never blocks a page, skill, prompt or turn: if it fails, the failure
 is logged and skipped. The details are in [Marketplace: Technical](../internals/marketplace#usage-counts).
 
 ## Installing FAC Chat

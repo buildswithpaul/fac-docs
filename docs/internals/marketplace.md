@@ -385,14 +385,22 @@ anyway.
 ## Usage counts
 
 Each use is one row per day, kind, item and user in the System Manager read-only
-`FAC Usage Count` DocType ([usage.py](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/usage.py#L31)). A use is first counted in Redis, as one
-increment on that day's hash ([record_use](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/usage.py#L57)), so it is kept even when the request
+`FAC Usage Count` DocType ([usage.py](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/usage.py#L38)). A use is first counted in Redis, as one
+increment on that day's hash ([record_use](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/usage.py#L67)), so it is kept even when the request
 is a GET that Frappe rolls back, and it holds no database lock. The buffered counts are added
 to `FAC Usage Count` every 5 minutes and just before each heartbeat builds its report
-([flush_usage_counts](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/usage.py#L86)), so Desk can be up to 5 minutes behind. Counts that cannot
+([flush_usage_counts](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/usage.py#L96)), so Desk can be up to 5 minutes behind. Counts that cannot
 be written stay in Redis for the next run, and `bench clear-cache` keeps them. Rows older than
-30 days are deleted by a daily job ([purge_old_usage_counts](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/usage.py#L192)). Counting never
+30 days are deleted by a daily job ([purge_old_usage_counts](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/usage.py#L292)). Counting never
 blocks the request: a failure is logged to `frappe_assistant_core.usage` and skipped.
+
+**A use is credited to its pack when it is counted.** When the flush writes a row, it stores in
+`pack_key` the `repo#pack_id` of the installed pack the item belongs to: the pack installed it,
+or it is a local copy of a record the pack installed ([pack_keys_of](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/usage.py#L248)).
+The site's own items and turns get an empty `pack_key`. A row keeps the key it was first written
+with when later uses are added to it. The heartbeat reports each row under its stored key, so
+uninstalling a pack does not move its earlier use to `own`; a local copy used after the uninstall
+counts as `own`.
 
 | Kind | Counted when | Where |
 | --- | --- | --- |
@@ -405,7 +413,7 @@ blocks the request: a failure is logged to `frappe_assistant_core.usage` and ski
 
 `site_profile["marketplace"]` is always present, even when empty
 ([site_profile.py:104](../../../apps/frappe_assistant_core/frappe_assistant_core/chat/site_profile.py#L104)), and is built by
-[marketplace_section](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/usage_report.py#L36). It is sent only when FAC Cloud chat is
+[marketplace_section](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/usage_report.py#L33). It is sent only when FAC Cloud chat is
 enabled and registered, every 6 hours:
 
 ```json
@@ -432,7 +440,10 @@ enabled and registered, every 6 hours:
 - **`surfaces` is keyed by Frappe user name, which is the login email (or `Administrator`).** The
   emails leave the site. Surfaces are `mobile_app`, `phone_browser`, `desktop_browser`, `widget`,
   `raven` and `api`.
-- At most 50 packs and 200 users per day are sent.
+- At most 50 packs (the most recently installed) and 200 users per day are sent. Use of an
+  installed pack past the 50 is not sent, not even as `own`.
+- A pack key in `days` can be missing from `packs`: use counted before a pack was uninstalled
+  stays under that pack's key for as long as its days are in the window.
 
 ## Sites that used packs from FAC Cloud
 
