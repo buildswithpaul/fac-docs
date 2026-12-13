@@ -452,8 +452,10 @@ the site so FAC Cloud can spot a setup that will struggle and warn you early:
   set up. These are the figures the **Registration health** check in FAC Chat's settings shows you.
 
 Apart from the marketplace usage below, it sends counts, version numbers and ok/warning verdicts
-only: never record contents, record names, script code or messages. If any part can't be read, it is left out and the check-in still
-goes through ([`site_profile`](../../../apps/frappe_assistant_core/frappe_assistant_core/chat/site_profile.py#L53), [`_send_heartbeat`](../../../apps/frappe_assistant_core/frappe_assistant_core/chat/api/billing/sync.py#L102)).
+only: never record contents, record names, script code or messages. If any part can't be read, it
+is left out and the check-in still goes through
+([`site_profile`](../../../apps/frappe_assistant_core/frappe_assistant_core/chat/site_profile.py#L80),
+[`_send_heartbeat`](../../../apps/frappe_assistant_core/frappe_assistant_core/chat/api/billing/sync.py#L102)).
 
 ### Marketplace pack use
 
