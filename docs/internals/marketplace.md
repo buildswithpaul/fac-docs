@@ -385,8 +385,13 @@ anyway.
 ## Usage counts
 
 Each use is one row per day, kind, item and user in the System Manager read-only
-`FAC Usage Count` DocType ([usage.py](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/usage.py#L27)). Rows older than 30 days are
-deleted by a daily job ([purge_old_usage_counts](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/usage.py#L100)). Counting never
+`FAC Usage Count` DocType ([usage.py](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/usage.py#L31)). A use is first counted in Redis, as one
+increment on that day's hash ([record_use](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/usage.py#L57)), so it is kept even when the request
+is a GET that Frappe rolls back, and it holds no database lock. The buffered counts are added
+to `FAC Usage Count` every 5 minutes and just before each heartbeat builds its report
+([flush_usage_counts](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/usage.py#L86)), so Desk can be up to 5 minutes behind. Counts that cannot
+be written stay in Redis for the next run, and `bench clear-cache` keeps them. Rows older than
+30 days are deleted by a daily job ([purge_old_usage_counts](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/usage.py#L192)). Counting never
 blocks the request: a failure is logged to `frappe_assistant_core.usage` and skipped.
 
 | Kind | Counted when | Where |

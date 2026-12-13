@@ -617,7 +617,7 @@ last message again, without sending it a second time:
 
 Only the latest message can be retried, and only messages sent after this release: earlier
 ones have no saved starting point.
-([`retry_turn`](../../../apps/frappe_assistant_core/frappe_assistant_core/chat/api/chat/messages.py#L611),
+([`retry_turn`](../../../apps/frappe_assistant_core/frappe_assistant_core/chat/api/chat/messages.py#L747),
 [`snapshot_pre_turn`](../../../apps/frappe_assistant_core/frappe_assistant_core/chat/doctype/fac_chat_session_state/fac_chat_session_state.py#L119))
 
 ## Troubleshooting
