@@ -216,12 +216,13 @@ Optional. Requires `pandas` and `numpy`.
 
 See [Python Code Orchestration](../guides/python-code-orchestration) and [Code Execution Security](../guides/code-execution-security) for the sandbox details.
 
-## FACO plugin (18 tools)
+## FACO plugin (20 tools)
 
 Optional, and **reachable only from FAC Cloud**. Every tool here needs something no
 other MCP client can provide: the browser tools run inside the FAC Chat page and talk to
 it over Socket.IO, `generate_document` renders through FAC Chat's rich-block
-renderer, and `attach_chat_file` acts on files uploaded in FAC Chat.
+renderer, `attach_chat_file` acts on files uploaded in FAC Chat, and `recall_conversations` reads
+the user's FAC Chat history.
 
 So these tools are hidden from any other client. They do not appear in `tools/list`, and
 `tools/call` refuses them, for Claude Desktop, ChatGPT, Cursor or anything you connect
@@ -239,12 +240,14 @@ available to every MCP client.
 |---|---|
 | `generate_document` | Render rich-block content to an HTML/PDF document |
 | `attach_chat_file` | Attach a file the user uploaded in chat to a document, as a copy |
+| `recall_conversations` | List or search the user's own earlier chats by date or keywords, or read one. Never another user's, also for a System Manager |
 | `browser_get_form_data` | Read form field values from the user's current page |
 | `browser_get_page_context` | Get structured info about the user's current page |
 | `browser_capture_diagnostics` | Collect console errors, network errors, and a screenshot from the user's browser |
 | `browser_navigate_to` | Navigate the user's browser to a Frappe route |
 | `browser_take_screenshot` | Capture a screenshot of the user's current page |
 | `browser_wait_for_page` | Wait for the user's page to finish loading |
+| `test_page_as` | Try a shared FAC Page as another user, in the user's browser; saves nothing |
 
 The browser tools act on the user's own browser, not on the server, and need the FAC
 Chat page open to reach it.

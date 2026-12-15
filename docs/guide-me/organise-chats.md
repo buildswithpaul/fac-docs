@@ -8,6 +8,8 @@ Type in **Search chats** at the top of the sidebar. The list narrows as you type
 
 ![Searching chats for "Blue Harbor"](/img/guide-me/chats-search.webp)
 
+You can also ask the assistant, for example "summarise the chats we had today". It looks only at your own chats.
+
 ## 2. Rename
 
 Hover over the chat, click **⋯** and choose **Rename**. Type the new name and press **Enter**.

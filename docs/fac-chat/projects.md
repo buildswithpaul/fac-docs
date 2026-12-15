@@ -28,6 +28,25 @@ Searching starts once you have typed **at least 2 characters**, and it waits a m
 you stop typing. While a search is active, the results replace Recents. Clear the box to get
 Recents back. Archived chats are not searched.
 
+## Asking the assistant about earlier chats
+
+You can also ask in a chat, in your own words:
+
+- "Summarise the chats we had today."
+- "What did we decide about reorder levels last week?"
+- "Carry on from yesterday's chat about the Blue Harbor quote."
+
+The assistant finds the chats by date or by keywords, opens the ones it needs and links to them.
+
+- **It only reads your own chats.** This holds for System Managers too: the assistant's chat lookup
+  never returns another user's chats.
+- **Archived chats are left out** unless you ask for them.
+- **Chats in a project are included**, also when you ask from outside the project.
+- The [audit log](/guides/audit-log) records that the assistant looked up your chats and which ones it
+  opened, not what they say.
+
+More in [Continuing a previous conversation](./conversation-recall).
+
 ## Renaming a chat
 
 A new chat is titled automatically from your first message. To change it:

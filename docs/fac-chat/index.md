@@ -659,8 +659,7 @@ happening on the same request, try a smaller request.
 - **[Browser diagnostics](./browser-diagnostics)** — how the widget helps debug a
   broken page, exactly what it records, what is redacted, and the admin kill switch.
 - **[Continuing a previous conversation](./conversation-recall)** — how the assistant
-  finds and reads your own earlier conversations, and the limitation worth knowing
-  before you rely on it.
+  finds and reads your own earlier conversations, and what it leaves out.
 - **[Marketplace](./marketplace)** — add skills, prompts and pages from a git repo as
   packs, and keep them up to date inside clear limits.
 - **[Technical (client side)](./technical)** — how the widget mounts on Desk pages,

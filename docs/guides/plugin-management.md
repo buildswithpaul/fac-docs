@@ -28,14 +28,14 @@ Each plugin has an individual configuration record:
 
 | Plugin | Status | Description | Tools |
 |--------|--------|-------------|-------|
-| **Core** | Always Enabled | Document CRUD, search, metadata, reports, workflow, email, builder checks | 19 |
+| **Core** | Always Enabled | Document CRUD, search, metadata, reports, workflow, email, builder checks | 20 |
 | **Data Science** | Optional | Python execution, SQL, file extraction | 3 |
-| **FACO Tools** | Optional | Document generation, browser automation, and tools for Frappe CRM, Helpdesk and Insights. **FAC Cloud only** — these act inside FAC Chat, so other MCP clients are not offered them | 18 |
+| **FACO Tools** | Optional | Document generation, the user's past chats, browser automation, and tools for Frappe CRM, Helpdesk and Insights. **FAC Cloud only** — these act inside FAC Chat, so other MCP clients are not offered them | 20 |
 | **Migration** | Optional | Bringing a client's data in from their old system: file imports, opening entries, a chart of accounts and migration plans | 16 |
 | **Visualization** | Optional | Dashboards and charts | 3 |
 | **Custom Tools** | Always Enabled | Discovers tools registered by other apps via the `assistant_tools` hook | — |
 
-59 tools ship in total across these plugins: 41 that any MCP client is offered, and the 18 FACO tools that work only inside FAC Chat. See [Tool Reference](../api/tool-reference) for the full per-tool list.
+62 tools ship in total across these plugins: 42 that any MCP client is offered, and the 20 FACO tools that work only inside FAC Chat. See [Tool Reference](../api/tool-reference) for the full per-tool list.
 
 ### 3. Plugin Architecture
 
