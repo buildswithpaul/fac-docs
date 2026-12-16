@@ -28,6 +28,10 @@ Always enabled. Provides essential Frappe operations.
 | `delete_document` | Delete a document (`force=true` to ignore links), or several with `names` |
 | `list_documents` | Paginated list with filters, fields, and ordering. Pass `offset` to skip rows; when `has_more` is true the response carries `next_offset` for the next page. `group_by` with `aggregate` returns database-computed totals per group instead (see [Answering business questions](#answering-business-questions)) |
 
+#### Tax templates
+
+When a record names an ERPNext tax template (`taxes_and_charges`), `create_document` and `update_document` copy the template's rows into `taxes`, as Desk does. Rows you pass in `taxes` are used instead. Naming the template the record already has keeps its current rows. A user who may not use the template is refused.
+
 #### Many records in one call
 
 `create_document`, `update_document` and `delete_document` each take a list, so bulk work is one call instead of one per record:
@@ -172,6 +176,7 @@ Passing `topic` (for example `"bookings"`) instead of `doctype` returns up to ei
 - Submittable DocTypes default to submitted documents unless you pass `docstatus`; the response says so with `docstatus_defaulted`.
 - Restricted, higher-permlevel and non-numeric (for `sum` and `avg`) fields are refused with an explanation. For users with the Assistant User role, the settings DocTypes FAC hides from that role (System Settings, Print Settings, Email Domain, Social Login Key and similar) are refused; virtual DocTypes are refused for everyone.
 - `limit` caps the number of groups (default 100); `has_more` is true when groups were cut off.
+- With `group_by`, `totals` holds the same aggregates over every matching record, groups past `limit` included. Use it as the overall figure instead of adding up the rows.
 
 ### Workflow (2)
 
