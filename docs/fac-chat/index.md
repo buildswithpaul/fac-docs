@@ -96,7 +96,7 @@ rejected. ([`approvalHeadline`](../../../apps/frappe_assistant_core/frappe_assis
 
 Every card has the same frame: a chip with this site's name, a pill that says how much is at stake ("Changes 2 fields", "Can't be undone", "Sends to 1 person"), the title, one line on what will happen, and two buttons that name the action ([frameFor](../../../apps/frappe_assistant_core/frappe_assistant_core/chat/frontend/src/components/chat/interactions/approvalFrame.js#L255)). What sits between the title and the buttons depends on the call:
 
-- **An email or a reply** shows the message itself: recipients, subject and body, and the account it is sent from. Every recipient is shown with its address. The buttons are **Send email** (**Send reply** on a Helpdesk ticket) and **Don't send**.
+- **An email or a reply** shows the message itself: recipients, subject and body, and the account it is sent from. Every recipient is shown with its address. The body is shown formatted, as the recipient will get it. The buttons are **Send email** (**Send reply** on a Helpdesk ticket) and **Don't send**.
 - **A delete** shows the record, struck through, with the line "Can't be undone". The buttons are **Delete invoice** (named after the kind of record, or plain **Delete**) and **Keep it**.
 - **A change to one record** shows each field as it is now and what it becomes. The buttons are **Save changes** and **Not now**.
 - **Anything else** shows a field list: readable labels, fields with a value before empty ones, and only the first few until you press **Show all fields**. The buttons are **Approve** and **Not now**.

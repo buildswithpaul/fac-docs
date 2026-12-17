@@ -191,6 +191,8 @@ Passing `topic` (for example `"bookings"`) instead of `doctype` returns up to ei
 |---|---|
 | `send_email` | Queue an email via the site's Email Account |
 
+Write `message` in Markdown: headings, lists and tables arrive formatted, as a plain letter with no banner or logo. Pass the optional `report` object to use the report layout instead: `title` (required), `company` (left out, it is the user's default company; blank shows none) and up to four `key_figures`, each with a `label`, a `value` and an optional `note`. A `message` that is already HTML is sent with your own formatting. Images written in Markdown are left out.
+
 ### Builder checks (3)
 
 Read-only tools the assistant uses while it builds a customisation, so it does not learn the Server Script sandbox by trial and error. They save nothing, run no code and never switch user. Only System Managers can call them, and they are classified read-only, so FAC Chat shows no approval card for them.
