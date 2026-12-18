@@ -160,6 +160,7 @@ export default defineConfig({
 						{ text: 'Skills', link: '/guides/skills-user-guide' },
 						{ text: 'Setting Up ERPNext by Conversation', link: '/guides/setup-skills' },
 						{ text: 'Bringing Your Data In', link: '/guides/data-migration' },
+						{ text: 'FAC Tools in Frappe Flow', link: '/guides/flow-tools' },
 						{ text: 'Prompt Templates', link: '/guides/prompt-templates' },
 						{ text: 'Create a Marketplace Repo', link: '/guides/marketplace-repo' },
 						{ text: 'Python Code Orchestration', link: '/guides/python-code-orchestration' },
