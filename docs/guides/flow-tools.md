@@ -1,11 +1,11 @@
 ---
 title: FAC Tools in Frappe Flow
-description: On Frappe v16.60 and later, FAC adds its data migration, dashboard, document, email, CRM, Helpdesk and diagnostic tools to Frappe Flow, with FAC's own access rules, approvals and audit log.
+description: On Frappe v16.60 and later, FAC adds its data migration, dashboard, document, email, CRM, Helpdesk and diagnostic tools to Frappe Flow, with FAC's own access rules, approvals and audit log, plus a Data Migration agent and FAC's setup and migration skills.
 ---
 
 # FAC Tools in Frappe Flow
 
-Frappe v16.60 comes with **Flow**, Frappe's own AI assistant. On a site that has both, FAC adds its ERPNext tools to Flow, so a Flow agent can bring a client's data in, build Insights dashboards, generate documents or reply to a Helpdesk ticket.
+Frappe v16.60 comes with **Flow**, Frappe's own AI assistant. On a site that has both, FAC adds its ERPNext tools to Flow, so a Flow agent can bring a client's data in, build Insights dashboards, generate documents or reply to a Helpdesk ticket. FAC also adds a ready-made [Data Migration agent](#the-data-migration-agent) and [its setup and migration skills](#fac-s-skills-in-flow).
 
 Nothing needs to be switched on, and most of the tools work without FAC Cloud. FAC Chat and FAC's MCP endpoint keep working as before. On Frappe v15, and on v16 sites without Flow, nothing changes.
 
@@ -28,6 +28,31 @@ The Insights, CRM and Helpdesk tools and `generate_document` come with FAC Cloud
 After `bench migrate`, each tool appears in Flow's tool list as a locked **Imported** tool named `frappe_assistant_core/<tool>`, for example `frappe_assistant_core/start_import_session`. Locked means it is defined in FAC's code: you can attach it to an agent, but not edit it.
 
 Add the tools you want to one of your own Flow agents, under **Tools**. Flow's built-in Assistant is defined in Frappe's code and is rewritten on every migrate with Flow's own tools only, so tools added to it don't stay.
+
+## The Data Migration agent
+
+After `bench migrate`, Flow has a locked agent named `frappe_assistant_core/Data Migration`. Open a Flow chat with it, attach the client's export (Tally, QuickBooks, a spreadsheet) and say what to bring in. It follows the same workflow as FAC Chat's [Bringing Your Data In](./data-migration): one import session per file, the column mapping, a dry run that checks every row, your choice on each problem, then the import, which waits for your approval.
+
+- **Its instructions** are FAC's `migrate-data` skill. Each import tool's own page is a file of that skill, which the agent opens when it needs the details.
+- **Its tools** are FAC's migration tools and `extract_file_content`, plus Flow's own tools for finding, reading and creating records and for reading the files you attach.
+- **Its model** is the one Flow's Assistant chats on when the agent is first written. After that it is yours to change in Flow; migrate doesn't change it back. A site with no Flow model yet has no agent: migrate notes it in the Error Log, and FAC writes the agent as soon as the site's first model is added.
+
+Like any locked agent, you can switch it off or change its model, but not edit it.
+
+FAC also writes a **Follow-ups** agent, `frappe_assistant_core/Follow-ups`. It is what FAC's optional triggers run on: a weekday follow-up of overdue invoices and a daily list of stock exceptions, switched on in **FAC Chat Settings**, on the **Flow** tab. Its only tools read overdue invoices and stock exceptions and assign one ToDo to the right person, so a run never sends anything or changes other records. Both triggers ship switched off, need ERPNext, and run with the permissions of the System Manager who switched them on.
+
+## FAC's skills in Flow
+
+FAC's setup and migration skills are locked **Flow Skills** named `frappe_assistant_core/<skill>`, and Flow's Assistant can load each one when a request matches it:
+
+| Skill | For |
+|---|---|
+| `migrate-data` and `migration-sign-off` | Bringing data in, and the report of what came in |
+| `site-health-check` | A read-only audit of the site's setup |
+| `guided-setup` | Setting up ERPNext by conversation |
+| `setup-change-protocol`, `add-custom-field`, `set-up-approval-workflow`, `configure-naming-series` | Changing the site's setup one confirmed step at a time |
+
+They are the same skills FAC Chat uses, with a note at the top that maps FAC's tool names to Flow's: for example, FAC's `list_documents` is Flow's `read_records`. The pages of the migration tools are files inside `migrate-data` rather than skills of their own, so they don't take room in every Assistant prompt. An agent without FAC's import tools, such as the Assistant, sends the user to the Data Migration agent. FAC's other skills either describe tools Flow doesn't have or only work in FAC Chat, so they are not added.
 
 ## Who can use what
 
@@ -65,4 +90,7 @@ When a tool fails, its answer says why: a missing field, a permission, a row tha
   - Each call checks FAC's tool registry, then runs the tool's `_safe_execute` (permissions, arguments, audit log).
   - The answer is shaped by the MCP server's own `finish_tool_result`.
   - Only modules in `frappe_assistant_core/flow/` import Frappe Flow, and only inside functions.
+- [`flow/agents.py`](https://github.com/buildswithpaul/Frappe_Assistant_Core/blob/develop/frappe_assistant_core/flow/agents.py) defines the Data Migration and Follow-ups agents for Flow's `flow_agents` hook. Flow writes them on migrate, after the skills, so the agent's skills already exist; FAC also writes them when a site adds its first Flow model.
+- Flow writes every app's `skills/<name>/SKILL.md` as a locked Flow Skill. FAC writes its skills once, in `docs/skills/`; [`flow/skills.py`](https://github.com/buildswithpaul/Frappe_Assistant_Core/blob/develop/frappe_assistant_core/flow/skills.py) renders the ones listed above into `skills/`, and a test fails when the two differ. After editing one of those skills, run `./env/bin/python -m frappe_assistant_core.flow.skills` from the bench folder.
+- [`flow/triggers.py`](https://github.com/buildswithpaul/Frappe_Assistant_Core/blob/develop/frappe_assistant_core/flow/triggers.py) returns, for Flow's `flow_triggers` hook, only the triggers switched on; Flow deletes the others. Saving FAC Chat Settings syncs them at once. The Follow-ups agent's tools are in [`flow/followups.py`](https://github.com/buildswithpaul/Frappe_Assistant_Core/blob/develop/frappe_assistant_core/flow/followups.py).
 - Flow keeps no copy of a tool's code. It calls FAC's current code each time, so FAC upgrades reach Flow at once.
