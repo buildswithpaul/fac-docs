@@ -7,7 +7,7 @@ description: On Frappe v16.60 and later, FAC adds its data migration, dashboard,
 
 Frappe v16.60 comes with **Flow**, Frappe's own AI assistant. On a site that has both, FAC adds its ERPNext tools to Flow, so a Flow agent can bring a client's data in, build Insights dashboards, generate documents or reply to a Helpdesk ticket.
 
-Nothing needs to be switched on, and FAC Cloud is not needed. FAC Chat and FAC's MCP endpoint keep working as before. On Frappe v15, and on v16 sites without Flow, nothing changes.
+Nothing needs to be switched on, and most of the tools work without FAC Cloud. FAC Chat and FAC's MCP endpoint keep working as before. On Frappe v15, and on v16 sites without Flow, nothing changes.
 
 ## Which tools
 
@@ -21,7 +21,7 @@ Flow already reads and writes records, runs reports, searches and runs code, so 
 | CRM and Helpdesk | `add_crm_activity`, `convert_crm_lead`, `get_crm_activity`, `send_crm_email`, `reply_to_helpdesk_ticket` |
 | Checking the site | `test_as_user`, `recent_errors`, `extract_file_content` |
 
-The CRM, Helpdesk and Insights tools need those apps installed. Without them, the tool explains that its app is missing.
+The Insights, CRM and Helpdesk tools and `generate_document` come with FAC Cloud: they run only on a site connected to FAC Cloud, and elsewhere they say so. The CRM, Helpdesk and Insights tools also need those apps installed; without them, the tool says which app is missing.
 
 ## Using them in Flow
 
