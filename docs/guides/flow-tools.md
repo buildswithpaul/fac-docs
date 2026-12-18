@@ -42,7 +42,12 @@ A Flow chat runs as the user who opened it. Each FAC tool call then goes through
 
 A tool that can change data asks the user before each call, as in FAC Chat. Whether a tool can change data comes from its category in [Tool Management](./tool-management), including any category an admin set there. A tool that only reads runs at once.
 
-Five tools always wait for a person: `send_email`, `send_crm_email` and `reply_to_helpdesk_ticket`, which send messages, and `replace_chart_of_accounts` and `run_migration_plan`, which are privileged. Flow's automatic reviewer can't approve them, and they refuse to run in a chat that approves every call by itself, such as a trigger's. FAC Chat's own auto mode asks a person before the same kinds of action.
+Some tools always wait for a person, and Flow's automatic reviewer can't approve them:
+- `send_email`, `send_crm_email` and `reply_to_helpdesk_ticket`, which send messages;
+- the importers that post records (`start_import`, the three opening-entry imports and `import_chart_of_accounts`);
+- `replace_chart_of_accounts`, `run_migration_plan`, and any tool an admin marks **privileged** in Tool Management.
+
+FAC Chat's own auto mode asks a person before the same kinds of action. A chat that approves every call by itself, such as a trigger's, runs only the tools that read.
 
 When a FAC tool asks a question of its own, Flow shows that question on the approval card. For example, `send_email` asks *Send the email 'Stock count' to ops@example.com?*
 
