@@ -74,7 +74,7 @@ Some tools always wait for a person, and Flow's automatic reviewer can't approve
 
 FAC Chat's own auto mode asks a person before the same kinds of action. A chat that approves every call by itself, such as a trigger's, runs only the tools that read.
 
-When a FAC tool asks a question of its own, Flow shows that question on the approval card. For example, `send_email` asks *Send the email 'Stock count' to ops@example.com?*
+When a FAC tool asks a question of its own, Flow shows that question on the approval card. For example, `send_email` asks *Send the email 'Stock count' to ops@example.com?* The Follow-ups agent's two assign tools ask in words too, such as *Assign a follow-up of overdue invoice ACC-SINV-0042 to a person? Nothing is sent to the customer.*, with the suggested reminder below it.
 
 ## What the agent sees
 
