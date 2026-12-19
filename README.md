@@ -69,6 +69,8 @@ Pushes to `main` are auto-deployed by `.github/workflows/deploy.yml`:
 
 Corrections made when this site's content disagreed with the shipped app. One line each, newest first.
 
+- **2026-12-19** — `fac-chat/other-apps.md` and `guide-me/other-frappe-apps.md` said FAC lists every installed app on the apps screen; it lists only the apps it supports (Helpdesk, Insights, CRM, `chat/embed/apps.py` `SUPPORTED_APPS`). Corrected while moving the widget switches into FAC Chat's Settings → Workspace.
+
 - **2026-12-11** — FAC 3.4.1. Three pages linked "Audit Log" to `api/reference`, which had no audit log section; they now link to the new `guides/audit-log`. `api/reference` said the endpoint "reads and propagates" `Mcp-Session-Id`: FAC reads it (and `X-Assistant-Session-Id`) into the audit row but never returns it; corrected, with a link to the new `guides/tracing-mcp-requests`.
 - **2026-11-22** — FAC 3.4.0. Tool count corrected from 41 to **59 tools across 5 plugins**, 41 of them offered to any MCP client and 18 (`faco`) reachable only from FAC Chat. The `migration` plugin (16 tools) was missing from the tool reference, plugin management and the architecture page; `faco` has 18, not 16 (`customisation_impact` and `check_build_plan` were not listed); the plugin table gave `core` 16 instead of 19. The landing page listed 29 tools, seven of them FAC Chat-only; it now lists the 41 an MCP client is offered.
 - **2026-10-29** — `docs/fac-chat/index.md` anchored `is_page_api_method`, `_personal_html`, `_without_tags` and `_personal_style` in `api/fac_page.py` at lines the functions had left; re-anchored to their current lines.

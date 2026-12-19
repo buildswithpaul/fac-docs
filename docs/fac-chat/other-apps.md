@@ -4,10 +4,10 @@ The FACO widget lives in Desk. It can also appear inside Frappe's standalone app
 
 ## Switch it on
 
-1. Open **FAC Admin → Settings → Other Frappe apps**.
-2. Turn on each app that should show the widget. The change applies on the next page load.
+1. In FAC Chat, open **Settings → Workspace → Other Frappe apps**. Only a System Manager sees it.
+2. Turn on each app that should show the widget. Each switch is saved at once, and the change applies on the next page load.
 
-FAC lists every installed app that registers its own route on the apps screen. Nothing is shown in an app until you switch it on.
+FAC lists the installed apps it supports (Helpdesk, Insights and CRM), each with its route from the apps screen. Nothing is shown in an app until you switch it on.
 
 ## Who sees it
 
@@ -48,7 +48,7 @@ channel or DM you are already in. You approve it before it is sent, and it is se
 
 FAC Bot lets your team ask FACO from inside Raven conversations. Raven does not show the FACO widget.
 
-- **Switch it on** in **FAC Admin → Settings → Other Frappe apps → FAC Bot in Raven**. It is off
+- **Switch it on** in Desk, in **FAC Admin → Settings → Other Frappe apps → FAC Bot in Raven**. It is off
   until an administrator turns it on, because each answer uses the asker's FACO credits.
 - **Direct messages:** message **FAC Bot** like any colleague. The conversation keeps its memory.
 - **Chats with a colleague:** **@mention** FAC Bot in a direct message with another person; it answers in a thread, and you both see the answer.

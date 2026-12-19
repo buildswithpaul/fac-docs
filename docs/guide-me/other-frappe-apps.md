@@ -6,11 +6,9 @@ The FACO widget can sit inside Frappe's other apps, so your team asks FACO witho
 
 ## 1. Switch the apps on
 
-Open **FAC Admin → Settings → Other Frappe apps**. Tick each app that should show the widget. Each tick is saved at once, and the widget appears the next time a page in that app loads.
+In FAC Chat, open **Settings → Workspace** and scroll to **Other Frappe apps**. Turn on each app that should show the widget. Each switch is saved at once, and the widget appears the next time a page in that app loads.
 
-![FAC Admin, Other Frappe apps: Helpdesk, Insights, CRM and FAC Bot in Raven](/img/fac-admin/settings-other-apps.png)
-
-FAC lists every installed app that has its own place on the apps screen. Nothing appears in an app until you tick it.
+FAC lists the installed apps it supports: Helpdesk, Insights and CRM. Nothing appears in an app until you switch it on.
 
 ## 2. Ask about the ticket you are reading
 

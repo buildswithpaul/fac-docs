@@ -17,7 +17,7 @@ Click **Settings** in the row of tabs. The groups are listed on the left:
 | Group | What it holds |
 |---|---|
 | **Chat & Widget** | Context size, page-content sharing, browser diagnostics, chat message retention |
-| **Other Frappe apps** | Which standalone Frappe apps show the FACO widget, and FAC Bot in Raven |
+| **Other Frappe apps** | FAC Bot in Raven. Which apps show the FACO widget is set in FAC Chat, under **Settings → Workspace** |
 | **MCP Server** | The MCP and OAuth discovery URLs, the server name and protocol, how skills are offered |
 | **OAuth** | Client registration and discovery (Frappe v15 only) |
 | **Security** | Code-execution limits and audit-log retention |
@@ -38,7 +38,7 @@ And **MCP Server** shows the URLs to give an MCP client:
 
 ## 4. Save
 
-Click **Save**. FAC checks the values the same way the settings form does, so a value it cannot accept is refused with a message saying why. (**Other Frappe apps** is the exception: each tick there is saved as you make it.)
+Click **Save**. FAC checks the values the same way the settings form does, so a value it cannot accept is refused with a message saying why. (**Other Frappe apps** is the exception: the FAC Bot in Raven tick is saved as you make it.)
 
 ::: tip Share a group
 The address changes as you move between groups (for example `?tab=settings&group=security`). Copy it to send a colleague straight to that group.
