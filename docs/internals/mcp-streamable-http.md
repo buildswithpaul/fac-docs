@@ -569,7 +569,7 @@ notice a failure.
 
 ### Token Validation Flow
 
-Implemented in [api/fac_endpoint.py:99-167](../frappe_assistant_core/api/fac_endpoint.py#L99-L167):
+Implemented in [api/fac_endpoint.py:100-168](../frappe_assistant_core/api/fac_endpoint.py#L100-L168):
 
 ```python
 # Check for Bearer token in Authorization header
@@ -582,8 +582,10 @@ if not auth_header.startswith("Bearer "):
 # Validate OAuth token
 token = auth_header[7:]  # Remove "Bearer " prefix
 
-# Validate token using Frappe's OAuth Bearer Token doctype
-bearer_token = frappe.get_doc("OAuth Bearer Token", {"access_token": token})
+# Validate token using Frappe's OAuth Bearer Token doctype.
+# stored_oauth_token() gives the form this Frappe keeps: the token itself, or
+# its SHA-256 on releases that hash OAuth tokens.
+bearer_token = frappe.get_doc("OAuth Bearer Token", {"access_token": stored_oauth_token(token)})
 
 # Check if token is active
 if bearer_token.status != "Active":

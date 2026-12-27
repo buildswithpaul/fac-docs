@@ -193,9 +193,11 @@ if not auth_header.startswith("Bearer "):
     # Return 401 with WWW-Authenticate header
     return unauthorized_response()
 
-# Validate token using Frappe's OAuth Bearer Token doctype
+# Validate token using Frappe's OAuth Bearer Token doctype.
+# stored_oauth_token() gives the form this Frappe keeps: the token itself, or
+# its SHA-256 on releases that hash OAuth tokens.
 token = auth_header[7:]
-bearer_token = frappe.get_doc("OAuth Bearer Token", {"access_token": token})
+bearer_token = frappe.get_doc("OAuth Bearer Token", {"access_token": stored_oauth_token(token)})
 
 # Check token status and expiration
 if bearer_token.status != "Active" or token_expired:
