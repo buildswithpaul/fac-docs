@@ -74,7 +74,7 @@ limits are 20 MB for the download, 64 MB unpacked, 2000 files and 1 MB per file
 ## Hashing
 
 Every installed record stores a `content_hash`. It is how FAC tells that a record still matches
-what its pack shipped ([hashing.py:41](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/hashing.py#L41)).
+what its pack shipped ([hashing.py:51](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/hashing.py#L51)).
 
 The hash is a SHA-256 of the record's content fields, serialised as JSON with sorted keys and
 no spaces ([hashing.py:12](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/hashing.py#L12)):
@@ -89,11 +89,12 @@ Three rules keep the pack's hash and the saved record's hash equal:
 
 - A missing field counts as `null`.
 - A JSON field (the page manifest) read back from the database as a string is parsed first.
-- Prompt arguments are reduced to five keys (`argument_name`, `argument_type`, `is_required`,
-  `description`, `default_value`), and **`is_required` is turned into an integer**, because a
-  Check column stores `0` or `1`. The key is `is_required`, not `required`. A pack that spells
-  it another way hashes differently from its saved record
-  ([hashing.py:29](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/hashing.py#L29)).
+- Prompt arguments are reduced to six keys (`argument_name`, `argument_type`, `is_required`,
+  `description`, `default_value`, `allowed_values`), and **`is_required` is turned into an
+  integer**, because a Check column stores `0` or `1`. The key is `is_required`, not `required`. A pack that spells
+  it another way hashes differently from its saved record. `allowed_values` is hashed only when
+  set, so a record installed before FAC carried it keeps its hash
+  ([hashing.py:36](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/hashing.py#L36)).
 
 ## Syncing a repo
 
@@ -405,7 +406,7 @@ counts as `own`.
 | Kind | Counted when | Where |
 | --- | --- | --- |
 | `skill_read` | A skill's `SKILL.md` is read, not a `skills/get` metadata call | [resources.py:159](../../../apps/frappe_assistant_core/frappe_assistant_core/api/handlers/resources.py#L159) |
-| `prompt_use` | A prompt template is rendered by `prompts/get` | [prompts.py:434](../../../apps/frappe_assistant_core/frappe_assistant_core/api/handlers/prompts.py#L434) |
+| `prompt_use` | A prompt template is rendered by `prompts/get` | [prompts.py:442](../../../apps/frappe_assistant_core/frappe_assistant_core/api/handlers/prompts.py#L442) |
 | `page_open` | A FAC Page is served. A draft preview and a refused page are not counted | [fac_page.py:136](../../../apps/frappe_assistant_core/frappe_assistant_core/api/fac_page.py#L136) |
 | `turn` | A chat turn is accepted. Not for a user under a GDPR Art. 18 restriction, and not again for a "Send anyway" resend after a low-balance refusal | [messages.py:540](../../../apps/frappe_assistant_core/frappe_assistant_core/chat/api/chat/messages.py#L540) |
 

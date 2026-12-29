@@ -149,6 +149,9 @@ Arguments make your prompts configurable. They are defined in the **Arguments** 
 | `select` | Single choice from options | Analysis focus area |
 | `multiselect` | Multiple choices | Selected modules |
 
+A `boolean` argument accepts `true`, `false`, `1` or `0`. In a `Jinja2` template `false` and `0`
+are off, so `{% if include_charts %}` leaves its section out.
+
 ### Argument Properties
 
 | Property | Description |

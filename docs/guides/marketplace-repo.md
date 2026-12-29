@@ -123,6 +123,10 @@ A prompt template is a JSON file in `prompts/`:
 - `rendering_engine` is `Jinja2` unless you say otherwise.
 - Spell the required flag `is_required`, with the value `0` or `1`. A different spelling makes the
   site think the template has changed on every sync.
+- For a dropdown, set `argument_type` to `select` and give the choices as comma-separated text in
+  `allowed_values`, such as `"allowed_values": "Summary,Detailed"`.
+- A `boolean` argument accepts `true`, `false`, `1` or `0`, and `{% if %}` in a `Jinja2` template
+  treats `false` and `0` as off.
 
 ## 5. Add pages
 
