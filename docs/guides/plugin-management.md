@@ -29,13 +29,13 @@ Each plugin has an individual configuration record:
 | Plugin | Status | Description | Tools |
 |--------|--------|-------------|-------|
 | **Core** | Always Enabled | Document CRUD, search, metadata, reports, workflow, email, builder checks | 20 |
-| **Data Science** | Optional | Python execution, SQL, file extraction | 3 |
+| **Data Science** | Optional | SQL, file extraction | 2 |
 | **FACO Tools** | Optional | Document generation, the user's past chats, browser automation, and tools for Frappe CRM, Helpdesk and Insights. **FAC Cloud only** — these act inside FAC Chat, so other MCP clients are not offered them | 20 |
 | **Migration** | Optional | Bringing a client's data in from their old system: file imports, opening entries, a chart of accounts and migration plans | 16 |
 | **Visualization** | Optional | Dashboards and charts | 3 |
 | **Custom Tools** | Always Enabled | Discovers tools registered by other apps via the `assistant_tools` hook | — |
 
-62 tools ship in total across these plugins: 42 that any MCP client is offered, and the 20 FACO tools that work only inside FAC Chat. See [Tool Reference](../api/tool-reference) for the full per-tool list.
+61 tools ship in total across these plugins: 41 that any MCP client is offered, and the 20 FACO tools that work only inside FAC Chat. See [Tool Reference](../api/tool-reference) for the full per-tool list.
 
 ### 3. Plugin Architecture
 
@@ -44,9 +44,9 @@ plugins/
 ├── core/                  # Always enabled — 20 tools
 │   ├── plugin.py
 │   └── tools/             # create_document.py, get_document.py, run_workflow.py, ...
-├── data_science/          # Optional — 3 tools
+├── data_science/          # Optional — 2 tools
 │   ├── plugin.py
-│   └── tools/             # run_python_code.py, run_database_query.py, ...
+│   └── tools/             # run_database_query.py, extract_file_content.py
 ├── faco/                  # Optional, FAC Cloud only — 18 tools
 │   ├── plugin.py
 │   └── tools/             # generate_document.py, browser_*.py, *_crm_*.py, ...
@@ -298,7 +298,7 @@ from frappe_assistant_core.api.admin_api import toggle_plugin
 
 toggle_plugin("core", True)         # Always enabled anyway
 toggle_plugin("visualization", True)
-toggle_plugin("data_science", False) # Skip Python execution
+toggle_plugin("data_science", False) # Skip SQL analysis and file extraction
 ```
 
 #### Scenario 2: Development Setup with All Features

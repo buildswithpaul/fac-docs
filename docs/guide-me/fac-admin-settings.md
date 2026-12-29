@@ -28,11 +28,7 @@ Click **Settings** in the row of tabs. The groups are listed on the left:
 
 ## 3. Pick a group and change what you need
 
-Each field explains itself underneath. For example, **Security** holds the limits for the Python sandbox:
-
-![The Security group: code execution limits](/img/fac-admin/settings-security.png)
-
-And **MCP Server** shows the URLs to give an MCP client:
+Each field explains itself underneath. For example, **Security** holds how long audit logs are kept, and **MCP Server** shows the URLs to give an MCP client:
 
 ![The MCP Server group](/img/fac-admin/settings-mcp-server.png)
 

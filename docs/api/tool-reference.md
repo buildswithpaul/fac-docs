@@ -5,7 +5,7 @@ Frappe Assistant Core ships **60 built-in tools across 5 plugins**. 42 of them a
 | Plugin | Tools | Description |
 |---|---|---|
 | `core` | 20 | Always enabled. Document CRUD, search, metadata, reports, workflow, email, builder checks, marketplace copies. |
-| `data_science` | 3 | Optional. Python execution, SQL queries, file content extraction. |
+| `data_science` | 2 | Optional. SQL queries, file content extraction. |
 | `faco` | 18 | Optional, **FAC Cloud only**. Document generation, browser automation, and tools for Frappe CRM, Helpdesk and Insights. These act inside FAC Chat, so they are not offered to other MCP clients. |
 | `migration` | 16 | Optional. Bringing a client's data in from their old system: file imports, opening stock, invoices and balances, a chart of accounts, and whole migration plans. |
 | `visualization` | 3 | Optional. Dashboards and charts. |
@@ -211,17 +211,14 @@ A permission hook that reads `frappe.session.user` instead of its `user` argumen
 |---|---|
 | `copy_marketplace_record` | Make an editable copy of a FAC Page, FAC Skill or Prompt Template that a marketplace pack installed, since those records are read-only. A page copy is personal and unpublished and needs write access to the original; a skill or prompt copy is a private draft. Asks for approval first ([`CopyMarketplaceRecord`](../../../apps/frappe_assistant_core/frappe_assistant_core/plugins/core/tools/copy_marketplace_record.py#L32)) |
 
-## Data Science plugin (3 tools)
+## Data Science plugin (2 tools)
 
 Optional. Requires `pandas` and `numpy`.
 
 | Tool | Permissions | Purpose |
 |---|---|---|
-| `run_python_code` | System Manager | Execute Python in an isolated subprocess sandbox. Pre-loaded: `pd`, `np`, `frappe`, `math`, `datetime`, `json`, `re`, `random`. Plotting libraries are not available. |
 | `run_database_query` | System Manager | Execute read-only `SELECT` queries. INSERT/UPDATE/DELETE/DDL and multi-statement queries are rejected. Never returns more than 1000 rows (a larger `LIMIT` is clamped) and reports `truncated` when rows were cut. |
 | `extract_file_content` | File read | OCR and text extraction from File DocType attachments. Supports PDF, images, DOCX, XLSX, TXT. Backend is PaddleOCR (default) or Ollama vision (configurable). |
-
-See [Python Code Orchestration](../guides/python-code-orchestration) and [Code Execution Security](../guides/code-execution-security) for the sandbox details.
 
 ## FACO plugin (20 tools)
 

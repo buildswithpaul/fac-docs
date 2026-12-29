@@ -163,8 +163,6 @@ export default defineConfig({
 						{ text: 'FAC Tools in Frappe Flow', link: '/guides/flow-tools' },
 						{ text: 'Prompt Templates', link: '/guides/prompt-templates' },
 						{ text: 'Create a Marketplace Repo', link: '/guides/marketplace-repo' },
-						{ text: 'Python Code Orchestration', link: '/guides/python-code-orchestration' },
-						{ text: 'Code Execution Security', link: '/guides/code-execution-security' },
 					],
 				},
 			],

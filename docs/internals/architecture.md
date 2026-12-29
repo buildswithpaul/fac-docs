@@ -34,8 +34,8 @@ graph TB
                 CoreTools["Document tools (create, get, update, submit, delete, list)<br/>Search (search_documents, chatgpt_search, chatgpt_fetch)<br/>Metadata (get_doctype_info)<br/>Reports (report_list, report_requirements, generate_report)<br/>Workflow (run_workflow, get_pending_approvals)<br/>Email (send_email)<br/>Builder checks (test_as_user, sandbox_reference, recent_errors)"]
             end
 
-            subgraph "Data Science Plugin - Optional (3 tools)"
-                DataScienceTools["run_python_code<br/>run_database_query<br/>extract_file_content"]
+            subgraph "Data Science Plugin - Optional (2 tools)"
+                DataScienceTools["run_database_query<br/>extract_file_content"]
             end
 
             subgraph "FACO Plugin - Optional, FAC Cloud only (20 tools)"
@@ -369,7 +369,7 @@ FAC Tool Configuration
 | `read_only` | Only reads data | `get_document`, `list_documents` |
 | `write` | Creates or modifies data | `create_document`, `update_document` |
 | `read_write` | Both reads and modifies | Mixed operation tools |
-| `privileged` | Elevated access (delete, code exec) | `delete_document`, `run_python_code` |
+| `privileged` | Elevated access (delete, raw SQL) | `delete_document`, `run_database_query` |
 
 **Role-Based Access Control:**
 
@@ -459,18 +459,12 @@ Essential functionality that's always available:
 
 Advanced analytics, visualization, and file processing capabilities:
 
-1. **Python Execution** (`run_python_code.py`)
-
-   - Safe Python code execution with Frappe context
-   - Pandas DataFrame integration
-   - Custom business logic execution
-
-2. **Database Queries** (`run_database_query.py`)
+1. **Database Queries** (`run_database_query.py`)
 
    - Read-only `SELECT` queries, System Manager only
    - At most 1,000 rows per query
 
-3. **File Content Extraction** (`extract_file_content.py`)
+2. **File Content Extraction** (`extract_file_content.py`)
 
    - Multi-format file processing (PDF, images, CSV, Excel, DOCX)
    - OCR capabilities for scanned documents
@@ -657,7 +651,7 @@ Layer 6: Audit Trail & Monitoring
 
 FAC ships 62 built-in tools across 5 plugins; any MCP client is offered 42 of them, and the 20 FACO tools work only inside FAC Chat. Per-tool role visibility is controlled centrally via the `FAC Tool Configuration` DocType and AST-based category detection (read-only / write / read-write / privileged) — there is no fixed "X tools per role" mapping.
 
-- **System Manager**: All tools, including privileged ones like `run_python_code` and `run_database_query`
+- **System Manager**: All tools, including privileged ones like `run_database_query`
 - **Assistant Admin**: Read/write tools across all enabled plugins; privileged tools by configuration
 - **Assistant User**: Read-only and standard write tools by default; configurable per tool
 
@@ -764,9 +758,7 @@ leaves the same fields out of its field lists.
 
 #### **Safe Execution Environment**
 
-- **Sandboxed Python**: Safe code execution with restricted imports
 - **Context Isolation**: User context preserved throughout execution
-- **Resource Limits**: Memory and execution time limits
 - **Error Isolation**: Tool errors don't affect core system
 
 ### 5. Comprehensive Audit Trail
