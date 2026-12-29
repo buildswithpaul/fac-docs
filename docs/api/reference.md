@@ -96,7 +96,7 @@ Errors follow JSON-RPC 2.0:
   "jsonrpc": "2.0",
   "error": {
     "code": -32000,
-    "message": "User does not have permission to call tool 'run_python_code'"
+    "message": "User does not have permission to call tool 'run_database_query'"
   },
   "id": 2
 }

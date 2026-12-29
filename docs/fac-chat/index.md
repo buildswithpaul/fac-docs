@@ -401,8 +401,7 @@ writes, such as a proposal. Each page it writes shows as a chip in its reply.
   the figures and `page_errors`. When it can't take a picture (a phone, the Desk widget, another page open),
   it runs the page's queries itself and tells you what it checked. To look at your data while building, it
   uses the read tools that don't ask (`get_doctype_info` for a doctype's fields, `list_documents` with
-  `group_by` and `aggregate`), not `run_database_query`, which asks on every call, and never
-  `run_python_code` to read a doctype's fields. After publishing or changing a shared page it runs
+  `group_by` and `aggregate`), not `run_database_query`, which asks on every call. After publishing or changing a shared page it runs
   `browser_capture_diagnostics` on it and fixes any script error first.
 - **Open Full Assistant mid-turn.** If you move a conversation from the Desk widget to the full-screen chat
   while the assistant is still working, the chat claims the running turn, and its browser calls (such as the

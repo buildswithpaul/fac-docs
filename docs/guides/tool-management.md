@@ -79,7 +79,7 @@ A common goal: an integration/MCP user that can **read** data through the assist
 
 The fastest way, entirely from the UI:
 
-1. In **Individual Tools**, set the **Category** filter to **Privileged** and click **Disable matching**. This turns off `delete_document`, `run_python_code`, `query_and_analyze`, and any other privileged tool in one action.
+1. In **Individual Tools**, set the **Category** filter to **Privileged** and click **Disable matching**. This turns off `delete_document`, `query_and_analyze`, and any other privileged tool in one action.
 2. Repeat for **Write** if you want a strictly read-only assistant.
 3. Optionally, for the tools you *do* keep, set **Restrict to Listed Roles** and list only the role your MCP user holds.
 
@@ -98,7 +98,7 @@ Every tool has a category that signals what it can do. Categories are **auto-det
 | **Read Only** | 🟢 green | Only reads data | `document_get`, `document_list`, `search_global`, `generate_report` |
 | **Write** | 🟡 yellow | Creates or modifies data | `document_create`, `document_update` |
 | **Read & Write** | 🔵 blue | Both reads and writes | mixed-operation tools |
-| **Privileged** | 🟠 orange | Elevated: delete, execute code, raw SQL | `delete_document`, `run_python_code`, `query_and_analyze` |
+| **Privileged** | 🟠 orange | Elevated: delete, execute code, raw SQL | `delete_document`, `run_database_query` |
 
 You'll see these badges on every tool card and in the category filter. They're what the **bulk-by-category** actions operate on, so keeping them accurate is worthwhile.
 

@@ -56,7 +56,7 @@ Every feature in one place, with a line on what it is and a link to the guide. F
 | FAC Pages | Full-screen pages with live figures, charts, sections teams fill in, present mode and PDF | [Build a page by asking](/guide-me/build-a-page) · [Full-screen pages](/fac-chat/#full-screen-pages-fac-page) |
 | Customisations | Custom fields, scripts, reports and print formats from a description, each shown before it goes live | [Setting up ERPNext by conversation](/guides/setup-skills) |
 | Dashboards | Create ERPNext dashboards and dashboard charts | [Plugin management](/guides/plugin-management) |
-| Data analysis | Run reports, query data and analyse it with Python in a sandbox | [Python code orchestration](/guides/python-code-orchestration) · [Code execution security](/guides/code-execution-security) |
+| Data analysis | Run reports, and total, group and query data | [Data Science tools](/api/tool-reference#data-science-plugin-2-tools) |
 | Reading files | Extract text and tables from PDFs, images and spreadsheets | [Files & attachments](/fac-chat/attachments) |
 
 ## Bringing data in

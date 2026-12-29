@@ -5,7 +5,7 @@ Frappe Assistant Core ships **59 built-in tools across 5 plugins**. 41 of them a
 | Plugin | Tools | Description |
 |---|---|---|
 | `core` | 19 | Always enabled. Document CRUD, search, metadata, reports, workflow, email, builder checks. |
-| `data_science` | 3 | Optional. Python execution, SQL queries, file content extraction. |
+| `data_science` | 2 | Optional. SQL queries, file content extraction. |
 | `faco` | 18 | Optional, **FAC Cloud only**. Document generation, browser automation, and tools for Frappe CRM, Helpdesk and Insights. These act inside FAC Chat, so they are not offered to other MCP clients. |
 | `migration` | 16 | Optional. Bringing a client's data in from their old system: file imports, opening stock, invoices and balances, a chart of accounts, and whole migration plans. |
 | `visualization` | 3 | Optional. Dashboards and charts. |
@@ -198,17 +198,14 @@ Read-only tools the assistant uses while it builds a customisation, so it does n
 
 A permission hook that reads `frappe.session.user` instead of its `user` argument answers `test_as_user` for the caller, not the user being checked. Administrator is always allowed.
 
-## Data Science plugin (3 tools)
+## Data Science plugin (2 tools)
 
 Optional. Requires `pandas` and `numpy`.
 
 | Tool | Permissions | Purpose |
 |---|---|---|
-| `run_python_code` | System Manager | Execute Python in an isolated subprocess sandbox. Pre-loaded: `pd`, `np`, `frappe`, `math`, `datetime`, `json`, `re`, `random`. Plotting libraries are not available. |
 | `run_database_query` | System Manager | Execute read-only `SELECT` queries. INSERT/UPDATE/DELETE/DDL and multi-statement queries are rejected. Never returns more than 1000 rows (a larger `LIMIT` is clamped) and reports `truncated` when rows were cut. |
 | `extract_file_content` | File read | OCR and text extraction from File DocType attachments. Supports PDF, images, DOCX, XLSX, TXT. Backend is PaddleOCR (default) or Ollama vision (configurable). |
-
-See [Python Code Orchestration](../guides/python-code-orchestration) and [Code Execution Security](../guides/code-execution-security) for the sandbox details.
 
 ## FACO plugin (18 tools)
 

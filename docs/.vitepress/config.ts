@@ -2,7 +2,7 @@ import { defineConfig } from 'vitepress'
 
 const SITE = 'https://docs.assistantcore.cloud'
 const OG_DESCRIPTION =
-	'Talk to your ERP. FAC (Frappe Assistant Core) is the open-source AI assistant for Frappe and ERPNext — an MCP server with OAuth, 41 tools, and a full audit trail.'
+	'Talk to your ERP. FAC (Frappe Assistant Core) is the open-source AI assistant for Frappe and ERPNext — an MCP server with OAuth, 40 tools, and a full audit trail.'
 
 // Entity graph: teaches search engines that "FAC" and "Frappe Assistant Core"
 // are the same thing, what it is, and where it lives.
@@ -160,8 +160,6 @@ export default defineConfig({
 						{ text: 'Setting Up ERPNext by Conversation', link: '/guides/setup-skills' },
 						{ text: 'Bringing Your Data In', link: '/guides/data-migration' },
 						{ text: 'Prompt Templates', link: '/guides/prompt-templates' },
-						{ text: 'Python Code Orchestration', link: '/guides/python-code-orchestration' },
-						{ text: 'Code Execution Security', link: '/guides/code-execution-security' },
 					],
 				},
 			],
