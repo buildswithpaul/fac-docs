@@ -72,7 +72,7 @@ Each pack folder has a `pack.json`:
 | Field | Required | What it does |
 |---|---|---|
 | `id` | yes | Identifies the pack on every site that installs it. **Never change it after a release**, because sites find updates by this id. |
-| `title`, `version` | yes | `version` is what tells a site there is an update. Bump it with every change. |
+| `title`, `version` | yes | `version` is a number such as `1.2.0`, and a higher one is what tells a site there is an update. Raise it with every change. |
 | `description`, `author`, `homepage`, `icon` | no | Shown on the pack's card and page. |
 | `category` | no | One label used by the Marketplace's category filter. Use one of the official repo's categories (Manufacturing, Retail & Distribution, Services, Healthcare, Construction, Education, HR & Payroll, Accounting, Sales & CRM, Purchasing, General) so your packs group with the others. |
 | `min_fac_version` | no | Sites running an older FAC show the pack as *Incompatible*. |
@@ -225,8 +225,9 @@ follows the default branch.
 
 To release:
 
-1. Bump `version` in each pack you changed. A site offers an update only when the version
-   changes.
+1. Raise `version` in each pack you changed. A site offers an update only when the version is
+   higher than the installed one, so to undo a release, publish the old content under a higher
+   number.
 2. Tag the commit, for example `v1.2.0`, and push the tag.
 
 The sites see it at their next sync. Installed records are read-only on the site, so an update

@@ -99,7 +99,7 @@ Three rules keep the pack's hash and the saved record's hash equal:
 ## Syncing a repo
 
 Adding a repo, pressing **Sync now** and the nightly job all run
-[sync.py:153](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/sync.py#L153). It resolves a commit, downloads that commit, parses it,
+[sync.py:170](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/sync.py#L170). It resolves a commit, downloads that commit, parses it,
 and replaces the repo's catalogue rows. A failure is stored on the repo as its sync error and
 nothing else changes. A sync that succeeds stores its notices (an ignored folder, a page with no
 preview) on the repo as `sync_notices`, replacing the last sync's, and the Repos panel lists them
@@ -126,35 +126,37 @@ that commit, not from the branch name.
 
 - The nightly job at midnight ([hooks.py:160](../../../apps/frappe_assistant_core/frappe_assistant_core/hooks.py#L160))
   syncs the official repo first, then the others. Each repo has its own savepoint, so one
-  failing repo does not stop the rest ([sync.py:388](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/sync.py#L388)).
+  failing repo does not stop the rest ([sync.py:405](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/sync.py#L405)).
 - **Auto-update is set per repo.** It is on for the official repo and off for a repo you add.
   After the syncs, the job updates installed packs of auto-update repos that show
   *Update available*. A pack whose update would let a page read or change more, or would add a
   page, is left for an admin to confirm. A commit the admin rolled back from is skipped too
   (see [Roll back](#roll-back))
   ([install.py:709](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/install.py#L709)).
-- A pack shows *Update available* only when both its commit and its version differ from the
-  installed ones, so a commit that does not change the version number is not offered
-  ([sync.py:117](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/sync.py#L117)).
+- A pack shows *Update available* only when its commit differs and its version is newer than the
+  installed one, compared as version numbers (`1.10.0` is newer than `1.9.0`). A commit that does
+  not raise the version is not offered, so neither is a tag moved back to older content
+  ([sync.py:133](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/sync.py#L133)).
+- A pack whose `version` is not a version number is listed but cannot be installed.
 - A pack is *Incompatible* when its `min_fac_version` is newer than the FAC on the site.
 
 ### The block list
 
 The official repo may carry a `blocklist.json`. Its entries are stored at each official sync
-([sync.py:194](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/sync.py#L194)) and applied to **every** repo, matched by the
+([sync.py:211](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/sync.py#L211)) and applied to **every** repo, matched by the
 repo's canonical URL and the pack id.
 
 An entry blocks a pack when it has no `commit` and no `content_hash` (the whole pack), or when
 its `commit` or `content_hash` matches the pack's commit or any item hash
-([sync.py:239](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/sync.py#L239)). A blocked catalogue row cannot be installed. A
+([sync.py:256](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/sync.py#L256)). A blocked catalogue row cannot be installed. A
 blocked installed pack gets the status *Blocked*, its pages stop opening, and **its skills and
 prompts stop being served**: skills move to `Deprecated` and prompts to `Archived`, so FAC Chat
-and MCP clients no longer receive them ([sync.py:354](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/sync.py#L354)). Each item remembers the status it had. The state is
+and MCP clients no longer receive them ([sync.py:371](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/sync.py#L371)). Each item remembers the status it had. The state is
 recomputed on every sync from the stored entries, so removing an entry unblocks the pack and puts
 each skill and prompt back to its earlier status; so does the update that fixes a blocked pack.
 The *Blocked* status is written before any item changes, and each item changes on its own: a
 record that will not save is logged and gets its status written directly, so one bad record never
-undoes the block ([sync.py:326](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/sync.py#L326)).
+undoes the block ([sync.py:343](../../../apps/frappe_assistant_core/frappe_assistant_core/marketplace/sync.py#L343)).
 Only the official repo's block list counts; a block list in any other repo is ignored.
 
 ## Install, update, roll back, uninstall
